@@ -1,4 +1,4 @@
-# Twin Pad Sequencer v15: Manual
+# Twin Pad Sequencer v20: Manual
 
 Twin Pad Sequencer is a step sequencer that runs in your web browser and can be controlled via the web interface or up to two Novation Launchpads. It sends MIDI notes to a synthesizer or DAW. This manual first explains how to use it, then ends with a detailed reference.
 
@@ -51,7 +51,7 @@ Twin Pad Sequencer is a step sequencer that runs in your web browser and can be 
 4.  The pads light up. Press **Play** (top row, first button of Pad A, or on screen).
 5.  Choose a track and click or press notes in the grid. Notes are sent on the channel set for that track.
 
-On the first connect the app sets up the devices for you: it picks the Launchpad ports it finds (first one for Pad A, second one for Pad B), guesses LP X or LP Pro from the port name, and gives every track an instrument output that is not a Launchpad (you can change it per track). **Automatic setup never uses a port whose name contains "DAW"** (and it skips Launchpad "standalone" ports). You can still choose any port yourself in the dropdowns. Your choices are saved and restored the next time the page opens, including the automatic reconnect.
+On the first connect the app sets up the devices for you: it picks the Launchpad ports it finds (first one for Pad A, second one for Pad B), guesses LP X or LP Pro from the port name, and leaves every track's instrument output on **none**: choose it per track in the settings row, or load a saved file (Save MIDI / Save All) that contains the outputs. **Automatic setup never uses a port whose name contains "DAW"** (and it skips Launchpad "standalone" ports). You can still choose any port yourself in the dropdowns. Your choices are saved and restored the next time the page opens, including the automatic reconnect.
 
 ### Launchpad models
 
@@ -85,8 +85,9 @@ From top to bottom:
     - a **right column** of 8 buttons beside the grid.
 
     Buttons show the same functions and the same LED colours as the hardware, and you click or tap them like the hardware buttons.
-6.  **Hardware controls:** a collapsible help section at the bottom.
-7.  **RESET** (bottom right of the **Hardware controls** section): clears everything (patterns, MIDI and all other settings) **immediately, without a confirmation**, and deletes the autosaved data, so the app starts as on its first load. Save your work first if you want to keep it.
+6.  **MIDI router:** a collapsible section with up to eight MIDI routes (see [MIDI router](#midi-router)).
+7.  **Hardware controls:** a collapsible help section at the bottom.
+8.  **RESET** (bottom right of the **Hardware controls** section): clears everything (patterns, MIDI and all other settings) **immediately, without a confirmation**, and deletes the autosaved data, so the app starts as on its first load. Save your work first if you want to keep it.
 
 On a phone in portrait, the two pads are stacked. On a tablet or desktop they sit side by side. On a phone in landscape both pads fit next to each other under the top bar.
 
@@ -117,8 +118,8 @@ On a phone in portrait, the two pads are stacked. On a tablet or desktop they si
 - **Root** (per track, shifted from a global root): the **Root** dropdown (it shows the selected track's root, moves all tracks together) or Pad B top row buttons 5 and 6, which select a root and apply it to a track or all tracks (see [Selection buttons](#selection-buttons-oct-scale-root)). On a track set to **Chromatic** those buttons are ♭ and ♯ (see [Chromatic scale](#chromatic-scale-sharps-and-flats)); press **Mode** first to get the root selection there. Lanes that are the root note have a dark green background (not in Drums). **Octave carry:** when a root passes from B to C the track's octave goes up by 1, from C to B down by 1 (limit ±3, Drums excluded).
 - **Octave** (per track, −3 to +3): the **Octave** dropdown, or Pad B top row buttons 1 and 2 (**Oct−/Oct+**), which select an octave change and apply it to a note, step, lane, track or all tracks (see [Selection buttons](#selection-buttons-oct-scale-root)). The sounding octave shift of a note is the sum of four tiers: note + lane + track + All (±3 each). Each tier value is **absolute**, not cumulative: applying +1 twice gives +1, and 0 resets that element. Note-specific values reset when the note is switched off and on again.
 - **Tempo ÷** (per track, default 16): the note value of one step of the track. There are 20 divisions from 32nd notes to two whole notes, with triplets (T) and dotted notes (D), from fast to slow: 32T, 32, 16T, 32D, 16, 8T, 16D, 8, 4T, 8D, 4, 2T, 4D, 2, *1T, 2D, *1, *2T, *1D, *2. Whole notes are shown with an asterisk in front (*1 = one whole note, *2 = two whole notes); 2 is a half note. 16 (sixteenth notes) is the normal speed. Notes and gates stretch with it. Tracks stay locked to the same clock, and the divider never restarts playback. **Div−/Div+ buttons** (Pad A top row 3 and 4, a selection like Oct): each press selects the next faster (−) or slower (+) division and shows it for 2 seconds on both pads; then press a track button T1–T4 to assign it to that track, or **Extend** (All) to assign it to all four tracks, drums included.
-- **Options (LED brightness, MIDI channel):** press **Mode**, then **BPM−** or **BPM+** (Pad A top row, buttons 5 and 6, which show Opt). The bottom row of Pad A becomes a horizontal **brightness slider for the Launchpad LEDs** (leftmost pad dimmest, rightmost pad full). The four grid rows above the middle become **MIDI channel sliders**, one row per track (top row = T1 … fourth row = T4), spanning both pads: the leftmost pad is channel 1 (Pad A 1–8), the rightmost channel 16 (Pad B 9–16). The rest is dark. T1–T4 select the track. The on-screen pads are not dimmed. The setting is saved with the MIDI settings. Press **Mode** again to leave.
-- **Instrument output** (per track): the MIDI output this track plays to. Choose a different device per track to play several instruments at once. The default is the first port that is not a Launchpad. Changing it sends all-notes-off to the old device.
+- **Options (LED brightness, MIDI channel):** press **Mode**, then **BPM−** or **BPM+** (Pad A top row, buttons 5 and 6, which show Opt). The bottom row of Pad A becomes a horizontal **brightness slider for the Launchpad LEDs** (leftmost pad dimmest, rightmost pad full). The four grid rows above the middle become **MIDI channel sliders**, one row per track (top row = T1 … fourth row = T4), spanning both pads: the leftmost pad is channel 1 (Pad A 1–8), the rightmost channel 16 (Pad B 9–16). The third row from the bottom of Pad A (the row of the Gate button) holds eight **route toggle buttons** for the [MIDI router](#midi-router). The rest is dark. T1–T4 select the track. The channel sliders are dimmed together with the LEDs (only the brightness slider itself keeps its full range). The on-screen pads are not dimmed. The setting is saved with the MIDI settings. Press **Mode** again to leave.
+- **Instrument output** (per track): the MIDI output this track plays to. Choose a different device per track to play several instruments at once. The default is none; choose it manually or load it from a saved file. Changing it sends all-notes-off to the old device.
 - **Channel** (per track, 1–16): the **Channel** dropdown. Drums use channel 10 by default.
 
 ### Selection buttons (Oct, Scale, Root)
@@ -239,7 +240,21 @@ Every track has **8 patterns**. A pattern holds everything of the track (notes, 
 3.  Press a pattern to **cue** it: its LED flashes and it starts when the track's playhead returns to step 1 (every Length steps of that track's own speed). Press it again to switch **immediately**. Pressing the active pattern cancels a cue. While stopped, patterns switch at once.
 4.  To **copy**: press **Vel** (labelled Copy; it flashes red), then the source pattern (any pattern of any track; it flashes red too), then the destination pattern (any pattern, also on another track). Copy switches itself off afterwards. Pressing the source again deselects it. A pad in the all-tracks row can also be the source (it flashes red): it stands for that pattern number on all four tracks. Then only an all-tracks row pad is accepted as destination, and each track's pattern is copied to the same track's destination pattern. A single-track source needs a single-track destination.
 
+A pattern always starts cleanly at once: the step length is recalculated from the new pattern's tempo division, the track's divider counting restarts, all lanes of the track go to step 1 and step 1 plays. After this the track no longer shares the common step grid with the other tracks.
+
+**Reference track:** in pattern view a track button (T1–T4) selects the track and also makes it the **reference track** for the all-tracks row (its button flashes white). A pattern pressed in the all-tracks row is then cued for all tracks together, and every track changes to it when the reference track returns to step 1. Press the same pad again to switch all tracks at once; pressing the active pattern cancels. Press the reference track's button again to switch the function off: the all-tracks row then cues each track separately and each track changes when its own pattern loops. Not saved.
+
 Bright = active, flashing = cued, dim = contains notes; while Copy is on, the chosen source pattern flashes red. T1–T4 and Play work in pattern view; Mode leaves it (T1–T4 select the track). Patterns are saved with the session.
+
+### Automatic pattern change
+
+A track can step through a range of its patterns by itself. Set it up in pattern view (Mode, then Scale◀/▶). Loops and repeats belong to the track, not to a pattern, and are saved with the patterns.
+
+- **Auto (Prob button):** switches automatic pattern change on or off for all tracks. Default off. Tracks without a loop never advance.
+- **Loops (Pad B lane buttons):** the buttons next to the track rows (Lp1–Lp4 = tracks 1–4, All = the all-tracks row). Press one (it turns white), then press the **start** pattern and the **end** pattern in that track's row on Pad A (either order; the same pad twice = a loop of one pattern). The button is then inactive again and lit blue while a loop exists; the loop range shows in blue on the pattern pads (one blue for every loop, no different ends; pads with notes are brighter than empty ones; the active pattern keeps the track colour). Press the button again to cancel the selection; pressing it a second time **before choosing a pattern clears** the loop.
+- **All tracks:** a loop set with the All button overrides the track loops (they are kept and apply again after the All loop is cleared). It is marked only in the all-tracks row (the track loops are hidden meanwhile), and while it is set the repeat rows are shared by all tracks (lit pads white).
+- **Repeats:** the three Pad A rows below the all-tracks row set, for the selected track (T1–T4), how many times each pattern plays before the loop advances: top row = 1, middle row = 2, bottom row = 4. A pattern's value is the sum of the lit pads in its column (default 1 = top pad lit; at most 7). A pattern with no pad lit (0) is **skipped** by the loop at once; if all patterns of the loop are 0 the track stops advancing. A track that starts on a pattern with 0 repeats moves to the next one at Play.
+- **Advance:** when the track returns to step 1 and the pattern has played its repeats, the track switches to the next pattern of the loop, from the end back to the start. A track whose pattern lies outside its loop goes to the first pattern of the loop that has repeats. A cued pattern takes precedence. In a run that switches pattern no mutation happens. The count restarts at Play and after every pattern switch. Cue does not delay it.
 
 ### Mutation
 
@@ -251,7 +266,7 @@ Mutation settings belong to the **pattern**: each pattern has its own, and a new
 2. The four top rows of **Pad B** are four horizontal sliders, aligned with the track rows of Pad A (top row = track 1 … fourth row = track 4).
 3. **Parameter 1** (blue, default): how often a mutation is triggered. Left pad = at every run of the sequence, right pad = every 8th run. Tap the left pad again while it is the only lit pad (value 1) to switch mutation **off** (also the default).
 4. **Parameter 2** (yellow): how many mutations happen when triggered. Left pad = 1, right pad = 8.
-5. Any **lane button** (Pad B right column, labelled P1 / P2) switches the sliders between parameter 1 and 2.
+5. **Gate** (Pad A right column, labelled P1 / P2) switches the sliders between parameter 1 and 2.
 
 A run is one pass of the track through its length at its own speed. Counting starts at Play and after a pattern switch; mutations happen when the track returns to step 1. Mutation is not cued by Cue.
 
@@ -326,7 +341,7 @@ Key mode turns both pads into the same keyboards, so you can play the selected t
 - **Pad A**: a note sounds as long as you hold the key. **Pad B**: keys are **latched**; press once to start a note, again to stop it. **Velocity** is set with the Pad B right column, which becomes a slider with the same 8 levels as the master velocity slider (16 to 127; default 100, each track keeps its own value). On the Drums scale Pad B does not latch (see above).
 - **Cycling:** while Mode is on, each press of **Vel** (labelled with the next state: **Keys**, **Drum** or **Seq**) steps through keyboard, drum pads and back to the sequencer. On the Drums scale the first press gives drum pads and the second a piano keyboard; on every other scale the first press gives the keyboard and the second drum pads that play the scale's notes from the root (the eight lanes: C D E F G A B C on Chromatic), lowest at the bottom left. Only on the Drums scale do the pads use General MIDI drum notes. While Mode is off, **Vel** does nothing in Key mode (velocity is the Pad B right column slider); in sequencer mode it opens the velocity view again.
 - The **top row of the grid** shows where the track's silent sequencer is: the playhead moves along it as a **red LED** (steps 1–8 on Pad A, 9–16 on Pad B) while the sequencer is playing.
-- Notes go to the track's channel and instrument output. **Mute** works as usual: press Mute, then T1–T4 to mute or unmute tracks (a muted track's keyboard is silent too). **Oct−** and **Oct+** change the track octave directly. **Scale** and **Root** buttons (Pad B top row) and the on-screen dropdowns work as usual. Notes stop when the track, scale, root, octave, channel or output changes, and when you leave Key mode. Other buttons are dark and do nothing.
+- Notes go to the track's channel and instrument output. **Mute** works as usual: press Mute, then T1–T4 to mute or unmute tracks (a muted track's keyboard is silent too). **Oct−** and **Oct+** change the track octave directly. **Scale** and **Root** buttons (Pad B top row) and the on-screen dropdowns work as usual. Notes held on Pad A stop when you select another track. Latched Pad B notes stay latched while their track is in Key mode, also when you select another track; they stop when that track's scale, root, octave, channel or output changes, when you leave Key mode on that track, or on Stop. Other buttons are dark and do nothing.
 
 ### Shuffle
 
@@ -346,6 +361,39 @@ Press **Mode**, then **Oct+** (Pad B top row, button 2; labelled SHF while Mode 
 - **Track and All:** the step order changes. Each step's whole column of notes moves to another step of the track (a random permutation of steps 1 to the track length), so notes keep their lane and no new chords or extra polyphony appear. Lane loop ranges are not considered: a note moved outside its lane's loop range is kept but not played, because the lane still loops through its configured range, and a note moved into the range is played. Held notes keep their length, shortened only if they would run past the sequence length or into another note of the lane.
 - Held notes keep their length (shortened only if there is no room), and sharps, flats and per-note octaves travel with the note. Velocity, gate, probability and step mutes stay with the step.
 - Press **Oct+** again to leave. **Play** and **Swap** work normally and keep shuffle on; any other button leaves shuffle and then does its normal job. Other pad presses are ignored. Shuffle is not available in Key mode, and there is no undo (copy the pattern first if you want to keep it).
+
+### MIDI router
+
+The foldable **MIDI router** section (above Hardware controls) forwards MIDI directly from one connected device to another, independent of the sequencer. It has **eight routes**, one per row. Routes work while MIDI is connected.
+
+Each row, from left to right:
+
+- **Source:** the device to listen to. The dropdown shows "Source" while none is chosen. It also lists four virtual sources, **Track 1 out** to **Track 4 out** (see [Virtual track ports](#virtual-track-ports)).
+- **Input channel:** a filter. **All** (default) lets every message through; 1–16 passes only channel messages on that channel. System messages have no channel and are not filtered.
+- **NT / CC / CLK / ALL:** toggle buttons choosing what is forwarded. **NT** = note on / off, **CC** = control change, **CLK** = clock and other system realtime messages (clock, start, continue, stop, active sensing, reset). **ALL** forwards every message, including pitch bend, program change, aftertouch and SysEx. **ALL is on by default**; while it is on, the other three have no effect (they are shown dimmed). Switch ALL off to pick single types; with none of the four on, nothing is forwarded.
+- **Destination:** the device to send to. The dropdown shows "Destination" while none is chosen. It also lists four virtual destinations, **Track 1 transpose** to **Track 4 transpose**.
+- **Output channel:** **All** (default) leaves the channel of each message unchanged; 1–16 forces that channel on all channel messages (notes, CC, pitch bend, ...). System messages pass unchanged.
+- **On / Off:** enables the route. A route is off by default. This button is linked to the route's toggle button in the options view (see below): both switch the same setting.
+- **Route number and colour:** the routes are numbered **1 (top row) to 8 (bottom row)**. The coloured number at the left of a row is the colour of the route's toggle button; the number is dimmed while the route is off.
+
+**Route toggle buttons:** press **Mode**, then **BPM−** or **BPM+** (options view). The third row from the bottom of Pad A (the row of the Gate button) holds eight pads: the leftmost toggles route 1 (top row of the router), the rightmost route 8 (bottom row). Colours, left to right: red, orange, yellow, green, teal, blue, violet, magenta. A bright pad means the route is on, a dim pad means it is off. On screen the pads carry the route numbers 1–8. As with the other options-view pads, the Launchpad LEDs are dimmed with the brightness setting.
+
+Notes:
+
+- A route only works when source and destination are set and it is on. Several routes may share a source or a destination.
+- Do not route a device's input to the same device's output (or create a loop through two routes): this causes feedback.
+- Messages are forwarded immediately, without the sequencer's scheduling.
+- **Held notes:** the router remembers the notes it has passed on that are still held. Before a route is switched off or changed (source, destination, either channel, or the NT or ALL button), it sends a note off for each of them to the old destination, so no note hangs.
+- Routes are saved with the MIDI settings (**Save MIDI**, **Save All**, autosave) and restored by name or ID when the devices are present.
+
+### Virtual track ports
+
+The router also offers virtual ports for the four tracks. They exist only inside the app (no system MIDI port is created) and are used like any other source or destination.
+
+- **Track 1 out … Track 4 out** (sources): a copy of the notes a track plays, from the sequencer and from Key mode, after mute, probability, octave and transposition. Only note on / off messages exist on these sources, so NT or ALL must be on. The notes carry the track's channel (on Drums the drum map channel). The copy is timed like the track's own output. It does not change the device chosen under **Instrument output** and also works while that is set to none. When the sequencers stop, the router sends note offs for held notes.
+- **Track 1 transpose … Track 4 transpose** (destinations): these inputs accept **notes only, and only to transpose** the track. A **Note On** sets the transposition to *note − 60* semitones: 60 (middle C) = none, 59 = −1, 48 = −12, 72 = +12. **Note Off**, Note On with velocity 0 and every other message have no effect. The transposition applies to the track's notes from then on and stays until the next Note On. It is added to the octave tiers, is not applied to tracks on the Drums scale or to Key mode, and is not saved (it is 0 after a reload or RESET). Any channel is accepted; use the route's input channel filter to select one.
+
+Example: route a keyboard (NT on) to **Track 2 transpose** to transpose track 2 from the keyboard. A route from **Track 1 out** to **Track 2 transpose** lets track 1's pitches (minus 60) transpose track 2.
 
 ### Swap pads
 
@@ -369,7 +417,7 @@ While an **Oct, Scale or Root selection** is active (see [Selection buttons](#se
 ### Saving
 
 - **Automatic:** all settings, tracks and sequences are saved in the browser a moment after every change and restored when the page opens. If you were connected to MIDI, it reconnects.
-- **To a file:** **Save All** downloads MIDI settings and patterns (`twin-pad-all.json`), **Save MIDI** only the MIDI settings (`twin-pad-midi.json`: devices, Launchpad models, clock input, external clock, the drum map, LED brightness, and each track's output and channel) and **Save Ptn** only the patterns (`twin-pad-patterns.json`: everything else, including tempo, length and root). One **Load** button loads any of these files, and only the settings found in the file are changed. Use this for backups and for moving between computers, because the automatic copy belongs to one browser and one way of opening the page.
+- **To a file:** **Save All** downloads MIDI settings and patterns (`twin-pad-all.json`), **Save MIDI** only the MIDI settings (`twin-pad-midi.json`: devices, Launchpad models, clock input, external clock, the drum map, the MIDI router routes, LED brightness, and each track's output and channel) and **Save Ptn** only the patterns (`twin-pad-patterns.json`: everything else, including tempo, length and root). One **Load** button loads any of these files, and only the settings found in the file are changed. Use this for backups and for moving between computers, because the automatic copy belongs to one browser and one way of opening the page.
 - **Not saved:** whether it is playing, Cue and a waiting cued action, the current mode or view, and the whole-app mute.
 - **Reset:** the **RESET** button (bottom right of the Hardware controls section) deletes the autosaved data and all settings at once, without a confirmation.
 
@@ -415,7 +463,7 @@ While an **Oct, Scale or Root selection** is active (see [Selection buttons](#se
 | Octave per track     | 0                    | −3 to +3                |
 | Channel              | Track 1: 1, track 2: 2, track 3: 3, track 4: 10 | 1–16                    |
 | Tempo divider        | 16 (sixteenth notes)                            | 32T … *2 (20 values)    |
-| Instrument output    | First port that is not a Launchpad (per track)  | any MIDI output or none |
+| Instrument output    | None (chosen per track)  | any MIDI output or none |
 | Scale                | Minor pentatonic (track 4: Drums)               | see [9.4](#94-scales)   |
 | Root                 | C                                               | C to B                  |
 | Stepping mode        | Forward                                         | 5 modes                 |
@@ -460,8 +508,8 @@ Numbers count from the left (top rows) or from the top (right columns). Labels i
 | 2 | T2 | Select track 2 | Reverse |
 | 3 | T3 | Select track 3 | Ping-pong |
 | 4 | T4 | Select track 4 | Random |
-| 5 | Prob | Open or close the probability view | Random walk |
-| 6 | Gate | Open or close the gate view | Jump on / off |
+| 5 | Prob | Open or close the probability view. In pattern view (Auto): auto pattern change on / off. | Random walk |
+| 6 | Gate | Open or close the gate view. In pattern view (P1 / P2): switch the mutation sliders between parameter 1 and 2. | Jump on / off |
 | 7 | Vel | Open or close the velocity view. Idle in Key mode. | Cycle keyboard / drum pads / sequencer |
 | 8 | Mode | Start stepping mode selection | Cancel |
 
@@ -479,10 +527,10 @@ In mute mode the track buttons mute tracks, in clear mode they clear tracks, in 
 | Shuffle mode | Shuffle the notes of the lane |
 | Velocity, gate or probability view | Master slider: set all steps to the button's level |
 | Sharp or flat mode (Chromatic) | Sharpen or flatten every note of the lane |
-| Pattern view | Switch the mutation sliders between parameter 1 and 2 |
+| Pattern view | Lp1–Lp4 / All: pattern loop of track 1–4 / of all tracks (press, then start and end pattern; press again to cancel, again before choosing: clear) |
 | Key mode | Velocity slider for the keyboard: same 8 levels as the master velocity slider (16 to 127), default 100 |
 
-**Note grid (both pads):** normally toggles notes. In the velocity, gate and probability views it sets the step's value. With Jump on, a held bottom-row pad holds the track on that step. In the options view the bottom row of Pad A is the LED brightness slider (the rest is dark). In mute, clear and shuffle mode the bottom row selects a step, and the other rows are ignored in clear and shuffle mode. In pattern view the four top rows of Pad B are the mutation sliders (see Mutation). In Key mode both grids are keyboards (see [Key mode](#key-mode)).
+**Note grid (both pads):** normally toggles notes. In the velocity, gate and probability views it sets the step's value. With Jump on, a held bottom-row pad holds the track on that step. In the options view the bottom row of Pad A is the LED brightness slider (the rest is dark). In mute, clear and shuffle mode the bottom row selects a step, and the other rows are ignored in clear and shuffle mode. In pattern view the four top rows of Pad B are the mutation sliders (see Mutation) and the three rows below the all-tracks row of Pad A set the pattern repeats (see Automatic pattern change). In Key mode both grids are keyboards (see [Key mode](#key-mode)).
 
 ### 9.3 On-screen controls
 
@@ -491,6 +539,7 @@ In mute mode the track buttons mute tracks, in clear mode they clear tracks, in 
 | Connect MIDI                                     | Ask for MIDI access                                                                                 |
 | Pad A / B input, output, model                   | Devices and Launchpad models                                                                        |
 | Clock input                                      | Source of MIDI clock and start / stop                                                               |
+| MIDI router (foldable) | Eight routes: source, input channel, NT / CC / CLK / ALL, destination, output channel, on / off |
 | Drum map: Load / Default | Load a custom drum map file, or return to the default map |
 | BPM                                              | Tempo. Locked and showing the measured tempo with external clock.                                   |
 | External clock                                   | Follow incoming MIDI clock                                                                          |
@@ -586,8 +635,11 @@ LED colours are the same on screen and on every Launchpad (reduced to the pad's 
 | Flashing in the function's colour (bottom row) | Step targets: purple in clear mode, green in shuffle mode, yellow in mute mode (muted steps are solid red) |
 | Cyan, flashing (bottom row) | Jump targets (Jump on) |
 | White and grey bar (bottom row of Pad A) | Options view: LED brightness slider, brightest pad at the value |
+| Eight coloured pads (third row from the bottom of Pad A) | Options view: route toggle buttons 1–8, left to right = router rows top to bottom; bright = route on, dim = off |
 | Dim blue-grey, dark (Key mode) | White keys and black keys; the current octave in the track colour; root keys green; a sounding key white |
 | Red, top grid row (Key mode) | Playhead of the track's sequencer |
+| Blue, brighter with notes (Pad A, pattern view) | Pattern loop range: in the track's own row, or only in the all-tracks row for an All loop |
+| Lit pads in the three rows below the all-tracks row (Pad A, pattern view) | Repeats of each pattern of the selected track: top row 1, middle 2, bottom 4, summed per column |
 | Blue or yellow bars (Pad B, pattern view) | Mutation sliders: blue = parameter 1 (how often), yellow = parameter 2 (how many); brightest pad = value; unlit slider pads are dark blue (parameter 1) or dark amber (parameter 2), unlike the neutral pattern pads of Pad A |
 
 **Top rows**
@@ -634,7 +686,7 @@ When the page closes, or when you change a pad's model, the pad is returned to i
 
 ### 9.10 Session file
 
-`twin-pad-all.json`, `twin-pad-midi.json` and `twin-pad-patterns.json` are plain JSON with the same fields, split in two groups. MIDI: `conn`, `sync`, `models`, `devs`, `dmap`, `bri` (LED brightness 1–8) and per track `ch` and `so`. Patterns: everything else. A file contains only the group it was saved for.
+`twin-pad-all.json`, `twin-pad-midi.json` and `twin-pad-patterns.json` are plain JSON with the same fields, split in two groups. MIDI: `conn`, `sync`, `models`, `devs`, `dmap`, `rt` (the eight MIDI router routes: `i`, `o` source and destination ID and name; virtual ports have the IDs `vo:0`–`vo:3` for the track outputs and `vt:0`–`vt:3` for the transpose inputs, `nt`, `cc`, `clk`, `all`, `fc` input channel filter and `ch` forced output channel, each −1 = all or 0–15, `on`), `bri` (LED brightness 1–8) and per track `ch` and `so`. Patterns: everything else. A file contains only the group it was saved for.
 
 | Field                       | Content                                                           |
 |-----------------------------|-------------------------------------------------------------------|
@@ -646,6 +698,8 @@ When the page closes, or when you change a pad's model, the pad is returned to i
 | `dmap` | Custom drum map (`name` and `lanes` with `lane`, `label`, `note`, `channel`), or null for the default |
 | `tracks[]`                  | Four tracks, each with the fields below                           |
 
-Track fields: `len` (sequence length 1–16 of this track; older files with one global `len` give every track that length), `scale`, `oct`, `ch`, `mute`, `so` (instrument output: ID and name, or null if never chosen), `du` (tempo division as the step length in twelfths of a 16th note: 4 = 32T … 12 = 16th … 384 = two whole notes; files with the earlier `dv` index or `div` 1–16 still load), `rs` (root shift of this track, 0–11 semitones, added to the global root), `jmp` (Jump on or off), `mf` (mutation trigger: every n-th run, 1–8, 0 = off), `mn` (mutations per trigger, 1–8), `pi` (active pattern 0–7), `pats` (8 stored patterns, null = empty), `km` (Key mode on or off), `kv` (Key mode velocity, 1–127), `lvel`, `lgate`, `lprob` (per-lane values, lane × 16 + step) with `fvel`, `fgate`, `fprob` (8 flags: the lane uses its own values), `no` (128 per-note octave offsets, lane × 16 + step), `loct` (8 per-lane octave offsets), `dir` (stepping mode 0–4), `ldir` (8 lane overrides, −1 = follow the track), `g` (16 step bitmasks, one bit per lane), `acc` (128 accidentals per note, −1 flat, 0 natural, +1 sharp, lane × 16 + step), `ln` (128 held-note lengths, lane × 16 + step), `vel`, `gate` and `prob` (16 values each), `sm` (16 step mutes), `lm` (8 lane mutes), `lo` and `hi` (8 lane loop starts and ends).
+Track fields: `len` (sequence length 1–16 of this track; older files with one global `len` give every track that length), `scale`, `oct`, `ch`, `mute`, `so` (instrument output: ID and name, or null if never chosen), `du` (tempo division as the step length in twelfths of a 16th note: 4 = 32T … 12 = 16th … 384 = two whole notes; files with the earlier `dv` index or `div` 1–16 still load), `rs` (root shift of this track, 0–11 semitones, added to the global root), `jmp` (Jump on or off), `mf` (mutation trigger: every n-th run, 1–8, 0 = off), `mn` (mutations per trigger, 1–8), `pl` (pattern loop [start, end] 0–7, or null), `pr` (8 repeat values 0–7, the sum of the lit repeat pads; 0 = skipped by the loop), `pi` (active pattern 0–7), `pats` (8 stored patterns, null = empty), `km` (Key mode on or off), `kv` (Key mode velocity, 1–127), `lvel`, `lgate`, `lprob` (per-lane values, lane × 16 + step) with `fvel`, `fgate`, `fprob` (8 flags: the lane uses its own values), `no` (128 per-note octave offsets, lane × 16 + step), `loct` (8 per-lane octave offsets), `dir` (stepping mode 0–4), `ldir` (8 lane overrides, −1 = follow the track), `g` (16 step bitmasks, one bit per lane), `acc` (128 accidentals per note, −1 flat, 0 natural, +1 sharp, lane × 16 + step), `ln` (128 held-note lengths, lane × 16 + step), `vel`, `gate` and `prob` (16 values each), `sm` (16 step mutes), `lm` (8 lane mutes), `lo` and `hi` (8 lane loop starts and ends).
+
+The pattern group also holds `ap` (automatic pattern change, 0 or 1) `pal` (the all-tracks pattern loop [start, end], or null) and `pra` (the 8 repeat values shared by all tracks while an All loop is set).
 
 Files from older versions load with defaults for anything that did not exist yet.
