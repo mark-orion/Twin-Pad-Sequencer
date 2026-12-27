@@ -1,3 +1,5 @@
+Current as of v21 (2026-12-27): fixed track button colours, selection timeout, router PB/AT and global Transpose (see "Session changes (v21)" at the end).
+
 Current as of v20 (2026-12-05): route toggle buttons in the options view (see "Session changes (v20)" at the end). Everything else from v19 still applies.
 
 Current as of v19 (2026-12-05): virtual track ports in the MIDI router (see "Session changes (v19)" at the end). Everything else from v18 still applies.
@@ -413,3 +415,14 @@ Python edits with unique-anchor asserts, then a `new Function()` syntax check. N
 - **Link with On / Off:** one state, `S.rt[n].on`. `rtToggle` = `rtSilence`, flip, `rtApply`. `rtApply` now also calls `render()`, so the web On / Off button updates the pad LEDs and the pad toggles update the web UI (`rtUi` runs in `ui`).
 - **Router rows:** each row has a `.rtn` badge (absolutely positioned, so the grid layout is unchanged) with the route number 1-8 and the route colour (`--rc`); opacity .45 while the route is off.
 - **Open:** untested on hardware; colours on the original Launchpad (4 levels red/green) will be similar for some pairs (yellow/orange/green, teal/blue); the off state is `>>3`, which is very dark on those pads.
+
+
+## Session changes (v21, 2026-12-27)
+Python edits with unique-anchor asserts, then a syntax check. Not tested in a browser or on hardware. Files: `twin-pad-sequencer-21.html`, `manual-21.md`, `context-21.md` (`index.html` and `README.md` not updated).
+- **T1-T4 colours:** always `TC[k]`. The violet marking for track `oct` != 0 (v11) is removed, at the user's request; it made the colour change on pattern load.
+- **Selection timeout:** `selT` in `selStart` cancels a Div/Oct/Scale/Root selection 10 s after the last press of its button. Len is unaffected.
+- **Router:** route fields `pb` (0xE0) and `at` (0xA0, 0xD0), buttons between NT and CC, saved in `rt`. CC passes only 0xB0. Narrow router layout now below 850 px.
+- **Transpose:** virtual destination `vt:all` (first in `VT`) sets `tp` on all tracks; playback ignores `tp` on Drums. Look up `VT` by id, not by index.
+- **Octave indicator:** in `topCol0`, Oct− (Pad B top 1) is dimmed (`>>3`) when the selected track's `oct`>0, Oct+ when `oct`<0. Only the track tier counts (not note, lane or All). Active-selection red and the Mode CLR/SHF colours take precedence.
+- **Oct button order:** Pad B top row 1 = Oct+, 2 = Oct−, including their Mode functions (1 = SHF, 2 = CLR). `ob(i,k)` swaps position and internal number at the input (`ctrl`) and output (`led`, `draw`, `edges`); internally k=1 is still Oct− and k=2 Oct+ (also in `S.cq.top`). Position references to Oct−/Oct+/CLR/SHF earlier in this file are superseded.
+- **Homepage and README:** `index-21.html` (release note, features, manual section) and `README.md` updated for v21. This supersedes the earlier note that they were not updated.

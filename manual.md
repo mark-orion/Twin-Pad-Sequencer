@@ -1,4 +1,4 @@
-# Twin Pad Sequencer v20: Manual
+# Twin Pad Sequencer v21: Manual
 
 Twin Pad Sequencer is a step sequencer that runs in your web browser and can be controlled via the web interface or up to two Novation Launchpads. It sends MIDI notes to a synthesizer or DAW. This manual first explains how to use it, then ends with a detailed reference.
 
@@ -116,7 +116,7 @@ On a phone in portrait, the two pads are stacked. On a tablet or desktop they si
 
 - **Scale** (per track): the **Scale** dropdown or Pad B top row buttons 3 and 4 (select previous / next, then apply; see [Selection buttons](#selection-buttons-oct-scale-root)). Lanes are scale degrees from the root up. **Drums** maps the 8 lanes to General MIDI drum notes.
 - **Root** (per track, shifted from a global root): the **Root** dropdown (it shows the selected track's root, moves all tracks together) or Pad B top row buttons 5 and 6, which select a root and apply it to a track or all tracks (see [Selection buttons](#selection-buttons-oct-scale-root)). On a track set to **Chromatic** those buttons are ♭ and ♯ (see [Chromatic scale](#chromatic-scale-sharps-and-flats)); press **Mode** first to get the root selection there. Lanes that are the root note have a dark green background (not in Drums). **Octave carry:** when a root passes from B to C the track's octave goes up by 1, from C to B down by 1 (limit ±3, Drums excluded).
-- **Octave** (per track, −3 to +3): the **Octave** dropdown, or Pad B top row buttons 1 and 2 (**Oct−/Oct+**), which select an octave change and apply it to a note, step, lane, track or all tracks (see [Selection buttons](#selection-buttons-oct-scale-root)). The sounding octave shift of a note is the sum of four tiers: note + lane + track + All (±3 each). Each tier value is **absolute**, not cumulative: applying +1 twice gives +1, and 0 resets that element. Note-specific values reset when the note is switched off and on again.
+- **Octave** (per track, −3 to +3): the **Octave** dropdown, or Pad B top row buttons 1 and 2 (**Oct+/Oct−**), which select an octave change and apply it to a note, step, lane, track or all tracks (see [Selection buttons](#selection-buttons-oct-scale-root)). The sounding octave shift of a note is the sum of four tiers: note + lane + track + All (±3 each). Each tier value is **absolute**, not cumulative: applying +1 twice gives +1, and 0 resets that element. Note-specific values reset when the note is switched off and on again.
 - **Tempo ÷** (per track, default 16): the note value of one step of the track. There are 20 divisions from 32nd notes to two whole notes, with triplets (T) and dotted notes (D), from fast to slow: 32T, 32, 16T, 32D, 16, 8T, 16D, 8, 4T, 8D, 4, 2T, 4D, 2, *1T, 2D, *1, *2T, *1D, *2. Whole notes are shown with an asterisk in front (*1 = one whole note, *2 = two whole notes); 2 is a half note. 16 (sixteenth notes) is the normal speed. Notes and gates stretch with it. Tracks stay locked to the same clock, and the divider never restarts playback. **Div−/Div+ buttons** (Pad A top row 3 and 4, a selection like Oct): each press selects the next faster (−) or slower (+) division and shows it for 2 seconds on both pads; then press a track button T1–T4 to assign it to that track, or **Extend** (All) to assign it to all four tracks, drums included.
 - **Options (LED brightness, MIDI channel):** press **Mode**, then **BPM−** or **BPM+** (Pad A top row, buttons 5 and 6, which show Opt). The bottom row of Pad A becomes a horizontal **brightness slider for the Launchpad LEDs** (leftmost pad dimmest, rightmost pad full). The four grid rows above the middle become **MIDI channel sliders**, one row per track (top row = T1 … fourth row = T4), spanning both pads: the leftmost pad is channel 1 (Pad A 1–8), the rightmost channel 16 (Pad B 9–16). The third row from the bottom of Pad A (the row of the Gate button) holds eight **route toggle buttons** for the [MIDI router](#midi-router). The rest is dark. T1–T4 select the track. The channel sliders are dimmed together with the LEDs (only the brightness slider itself keeps its full range). The on-screen pads are not dimmed. The setting is saved with the MIDI settings. Press **Mode** again to leave.
 - **Instrument output** (per track): the MIDI output this track plays to. Choose a different device per track to play several instruments at once. The default is none; choose it manually or load it from a saved file. Changing it sends all-notes-off to the old device.
@@ -124,10 +124,10 @@ On a phone in portrait, the two pads are stacked. On a tablet or desktop they si
 
 ### Selection buttons (Oct, Scale, Root)
 
-**Oct−/Oct+** (Pad B top row 1–2), **Scale◀/▶** (3–4), **Root−/+** (5–6) and **Div−/Div+** (Pad A top row 3–4) first **select** a value and then apply it to a destination.
+**Oct+/Oct−** (Pad B top row 1–2), **Scale◀/▶** (3–4), **Root−/+** (5–6) and **Div−/Div+** (Pad A top row 3–4) first **select** a value and then apply it to a destination.
 
 1. Press the button once or repeatedly. It flashes red and the selection is shown on Pad B's note grid (and on screen) as two characters. **Oct:** sign (+, − or blank) and digit, starting at 0 (range −3 to +3). **Scale:** abbreviation, starting at the selected track's scale. **Root:** note, starting at the selected track's root. **Div:** note value, starting at the selected track's divider; + is slower, − is faster (no wrap-around).
-2. Press a destination. The selection is applied and the selection ends.
+2. Press a destination. The selection is applied and the selection ends. If you press no destination, a Div, Oct, Scale or Root selection is cancelled 10 seconds after the last press of its button.
 
 | Destination | Oct | Scale | Root |
 |---|---|---|---|
@@ -137,7 +137,7 @@ On a phone in portrait, the two pads are stacked. On a tablet or desktop they si
 | T1–T4 | That track | That track | That track |
 | **Extend** (shows All) | All tracks | All tracks | All tracks, moved by the same interval |
 
-Octave values are absolute (see above). Elements with a non-zero value are marked: notes and lanes magenta, track buttons violet; the colour returns when the value is set to 0. **All** (Extend) sets the global octave value (not applied to Drums tracks) and skips Drums tracks for scale and root; the tempo divider (Div) is applied to all tracks including drums. Any other button ends the selection and then does its normal job; a pad press that is not an Oct destination just ends it. After **Mode**, Scale◀/▶ open pattern view and Root−/+ start a root selection (Mode ends).
+Octave values are absolute (see above). Notes and lanes with a non-zero value are marked magenta; the colour returns when the value is set to 0. The track buttons T1–T4 always keep their track colour. **All** (Extend) sets the global octave value (not applied to Drums tracks) and skips Drums tracks for scale and root; the tempo divider (Div) is applied to all tracks including drums. Any other button ends the selection and then does its normal job; a pad press that is not an Oct destination just ends it. After **Mode**, Scale◀/▶ open pattern view and Root−/+ start a root selection (Mode ends).
 
 ### Sequence length
 
@@ -320,7 +320,7 @@ Muted things show solid red; the targets you can press flash yellow. Muted notes
 
 ### Clear mode
 
-Press **Mode**, then **Oct−** (Pad B top row, button 1; labelled CLR while Mode is on) to switch clear mode on. Oct− flashes red; the track buttons, the lane buttons, Extend and the bottom row of the note grid flash purple, the colour of CLR. Press one target and the mode ends. Press **Oct−** again to cancel clear mode; any other button cancels it and then does its normal job:
+Press **Mode**, then **Oct−** (Pad B top row, button 2; labelled CLR while Mode is on) to switch clear mode on. Oct− flashes red; the track buttons, the lane buttons, Extend and the bottom row of the note grid flash purple, the colour of CLR. Press one target and the mode ends. Press **Oct−** again to cancel clear mode; any other button cancels it and then does its normal job:
 
 | Target                                 | Effect                                             |
 |----------------------------------------|----------------------------------------------------|
@@ -347,7 +347,7 @@ Key mode turns both pads into the same keyboards, so you can play the selected t
 
 Shuffle randomly moves around the notes that already exist. It never adds or removes notes.
 
-Press **Mode**, then **Oct+** (Pad B top row, button 2; labelled SHF while Mode is on) to switch shuffle on. While Mode is on, Oct− (CLR, purple) and Oct+ (SHF, green) have different colours because they start different functions. Oct+ flashes red; the targets flash green, the colour of SHF. Press a target to shuffle it once. Shuffle stays on, so pressing a target again shuffles again:
+Press **Mode**, then **Oct+** (Pad B top row, button 1; labelled SHF while Mode is on) to switch shuffle on. While Mode is on, Oct− (CLR, purple) and Oct+ (SHF, green) have different colours because they start different functions. Oct+ flashes red; the targets flash green, the colour of SHF. Press a target to shuffle it once. Shuffle stays on, so pressing a target again shuffles again:
 
 | Target | Effect |
 |---|---|
@@ -370,8 +370,8 @@ Each row, from left to right:
 
 - **Source:** the device to listen to. The dropdown shows "Source" while none is chosen. It also lists four virtual sources, **Track 1 out** to **Track 4 out** (see [Virtual track ports](#virtual-track-ports)).
 - **Input channel:** a filter. **All** (default) lets every message through; 1–16 passes only channel messages on that channel. System messages have no channel and are not filtered.
-- **NT / CC / CLK / ALL:** toggle buttons choosing what is forwarded. **NT** = note on / off, **CC** = control change, **CLK** = clock and other system realtime messages (clock, start, continue, stop, active sensing, reset). **ALL** forwards every message, including pitch bend, program change, aftertouch and SysEx. **ALL is on by default**; while it is on, the other three have no effect (they are shown dimmed). Switch ALL off to pick single types; with none of the four on, nothing is forwarded.
-- **Destination:** the device to send to. The dropdown shows "Destination" while none is chosen. It also lists four virtual destinations, **Track 1 transpose** to **Track 4 transpose**.
+- **NT / PB / AT / CC / CLK / ALL:** toggle buttons choosing what is forwarded. **NT** = note on / off, **PB** = pitch bend, **AT** = aftertouch (channel and polyphonic), **CC** = control change, **CLK** = clock and other system realtime messages (clock, start, continue, stop, active sensing, reset). **ALL** forwards every message, including pitch bend, program change, aftertouch and SysEx. **ALL is on by default**; while it is on, the others have no effect (they are shown dimmed). Switch ALL off to pick single types; with none of the others on, nothing is forwarded.
+- **Destination:** the device to send to. The dropdown shows "Destination" while none is chosen. It also lists five virtual destinations: **Transpose**, then **Track 1 transpose** to **Track 4 transpose**.
 - **Output channel:** **All** (default) leaves the channel of each message unchanged; 1–16 forces that channel on all channel messages (notes, CC, pitch bend, ...). System messages pass unchanged.
 - **On / Off:** enables the route. A route is off by default. This button is linked to the route's toggle button in the options view (see below): both switch the same setting.
 - **Route number and colour:** the routes are numbered **1 (top row) to 8 (bottom row)**. The coloured number at the left of a row is the colour of the route's toggle button; the number is dimmed while the route is off.
@@ -391,6 +391,7 @@ Notes:
 The router also offers virtual ports for the four tracks. They exist only inside the app (no system MIDI port is created) and are used like any other source or destination.
 
 - **Track 1 out … Track 4 out** (sources): a copy of the notes a track plays, from the sequencer and from Key mode, after mute, probability, octave and transposition. Only note on / off messages exist on these sources, so NT or ALL must be on. The notes carry the track's channel (on Drums the drum map channel). The copy is timed like the track's own output. It does not change the device chosen under **Instrument output** and also works while that is set to none. When the sequencers stop, the router sends note offs for held notes.
+- **Transpose** (destination): works like the per-track inputs below, but sets the transposition of all tracks at once. Tracks on the Drums scale are not transposed. The latest Note On wins, so a per-track input can change one track afterwards.
 - **Track 1 transpose … Track 4 transpose** (destinations): these inputs accept **notes only, and only to transpose** the track. A **Note On** sets the transposition to *note − 60* semitones: 60 (middle C) = none, 59 = −1, 48 = −12, 72 = +12. **Note Off**, Note On with velocity 0 and every other message have no effect. The transposition applies to the track's notes from then on and stays until the next Note On. It is added to the octave tiers, is not applied to tracks on the Drums scale or to Key mode, and is not saved (it is 0 after a reload or RESET). Any channel is accepted; use the route's input channel filter to select one.
 
 Example: route a keyboard (NT on) to **Track 2 transpose** to transpose track 2 from the keyboard. A route from **Track 1 out** to **Track 2 transpose** lets track 1's pitches (minus 60) transpose track 2.
@@ -491,8 +492,8 @@ Numbers count from the left (top rows) or from the top (right columns). Labels i
 
 | # | Button | Function |
 |---|---|---|
-| 1 | Oct− | Octave selection −1 (shown on Pad B); then press a note, empty pad (step), lane, track or Extend (all). After Mode (labelled CLR): clear mode. |
-| 2 | Oct+ | Octave selection +1; then choose the destination as for Oct−. After Mode (labelled SHF): shuffle mode. |
+| 1 | Oct+ | Octave selection +1 (shown on Pad B); then press a note, empty pad (step), lane, track or Extend (all). After Mode (labelled SHF): shuffle mode. |
+| 2 | Oct− | Octave selection −1; then choose the destination as for Oct+. After Mode (labelled CLR): clear mode. |
 | 3 | Scale◀ | Select the previous scale; then press a track button or Extend (all). After Mode: pattern view. |
 | 4 | Scale▶ | Select the next scale; then press a track button or Extend (all). After Mode: pattern view. |
 | 5 | Root− (♭ on Chromatic) | Select root −1 semitone; then press a track button or Extend (all). On a Chromatic track: toggle flat mode (after Mode: root selection). |
@@ -539,7 +540,7 @@ In mute mode the track buttons mute tracks, in clear mode they clear tracks, in 
 | Connect MIDI                                     | Ask for MIDI access                                                                                 |
 | Pad A / B input, output, model                   | Devices and Launchpad models                                                                        |
 | Clock input                                      | Source of MIDI clock and start / stop                                                               |
-| MIDI router (foldable) | Eight routes: source, input channel, NT / CC / CLK / ALL, destination, output channel, on / off |
+| MIDI router (foldable) | Eight routes: source, input channel, NT / PB / AT / CC / CLK / ALL, destination, output channel, on / off |
 | Drum map: Load / Default | Load a custom drum map file, or return to the default map |
 | BPM                                              | Tempo. Locked and showing the measured tempo with external clock.                                   |
 | External clock                                   | Follow incoming MIDI clock                                                                          |
@@ -650,7 +651,7 @@ LED colours are the same on screen and on every Launchpad (reduced to the pad's 
 | Mute | Yellow; flashes red while mute mode is on |
 | Div−, Div+ (Pad A top row 3–4; Len−, Len+ after Mode) | Azure blue; flash red while a Div or Len selection is active |
 | BPM−, BPM+ (Pad A top row 5–6; Opt after Mode) | Cyan; flash red while the options view is open |
-| Oct−, Oct+ (Pad B top row 1–2) | Indigo; flash red while an octave selection is active |
+| Oct+, Oct− (Pad B top row 1–2) | Indigo; flash red while an octave selection is active. If the selected track has an octave shift, the opposite button is dimmed (positive: Oct− dim, negative: Oct+ dim) |
 | Scale◀, Scale▶ (Pad B top row 3–4; Pat after Mode) | Orange; flash red during a scale selection and in pattern view |
 | Root−, Root+ (Pad B top row 5–6) | Lime; flash red during a root selection. On a Chromatic track the same buttons are ♭ and ♯ (also lime); the one whose mode is on flashes red |
 | Oct−, Oct+ after Mode (CLR, SHF) | CLR purple, SHF spring green; the active one flashes red |
@@ -686,7 +687,7 @@ When the page closes, or when you change a pad's model, the pad is returned to i
 
 ### 9.10 Session file
 
-`twin-pad-all.json`, `twin-pad-midi.json` and `twin-pad-patterns.json` are plain JSON with the same fields, split in two groups. MIDI: `conn`, `sync`, `models`, `devs`, `dmap`, `rt` (the eight MIDI router routes: `i`, `o` source and destination ID and name; virtual ports have the IDs `vo:0`–`vo:3` for the track outputs and `vt:0`–`vt:3` for the transpose inputs, `nt`, `cc`, `clk`, `all`, `fc` input channel filter and `ch` forced output channel, each −1 = all or 0–15, `on`), `bri` (LED brightness 1–8) and per track `ch` and `so`. Patterns: everything else. A file contains only the group it was saved for.
+`twin-pad-all.json`, `twin-pad-midi.json` and `twin-pad-patterns.json` are plain JSON with the same fields, split in two groups. MIDI: `conn`, `sync`, `models`, `devs`, `dmap`, `rt` (the eight MIDI router routes: `i`, `o` source and destination ID and name; virtual ports have the IDs `vo:0`–`vo:3` for the track outputs and `vt:0`–`vt:3` for the track transpose inputs and `vt:all` for Transpose, `nt`, `pb`, `at`, `cc`, `clk`, `all`, `fc` input channel filter and `ch` forced output channel, each −1 = all or 0–15, `on`), `bri` (LED brightness 1–8) and per track `ch` and `so`. Patterns: everything else. A file contains only the group it was saved for.
 
 | Field                       | Content                                                           |
 |-----------------------------|-------------------------------------------------------------------|

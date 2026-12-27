@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14161b">
-<title>Twin Pad Sequencer v20</title>
+<title>Twin Pad Sequencer v21</title>
 <style>
 :root{color-scheme:dark;--bg:#14161b;--panel:#1c1f26;--line:#2d323c;--text:#e8eaee;--dim:#8d94a1;--acc:#ffb020;--gap:10px;--tap:40px}
 *{box-sizing:border-box}
@@ -73,7 +73,7 @@ details p{margin:6px 0;color:var(--dim)}
 .rtr select{width:100%}.rtr .mt{display:flex;gap:4px}.rtr .mt.dm button:not([data-k=all]){opacity:.5}
 .rtr button.tg{padding:6px 8px;min-width:44px}.rtr .en{min-width:60px}
 .tg.on{background:#1f4f6b;border-color:#3a9ad6}
-@media (max-width:700px){.rtr{grid-template-columns:minmax(0,1fr) 72px}.rtr .mt{grid-column:1/-1}}
+@media (max-width:850px){.rtr{grid-template-columns:minmax(0,1fr) 72px}.rtr .mt{grid-column:1/-1}}
 .rs{display:flex;justify-content:flex-end;margin-top:14px}#reset{border-color:#8a2222;color:#ff9a9a}
 /* custom touch sliders */
 .vs,.gs,.ps,.ms{height:100%;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--dim);padding:5px 0;border-radius:8px;min-width:0}
@@ -109,7 +109,7 @@ details p{margin:6px 0;color:var(--dim)}
 </style>
 </head>
 <body>
-<div class="top"><h1>Twin Pad Sequencer v20</h1><button id="connect">Connect MIDI</button><span id="status">Click Connect MIDI to allow access.</span></div>
+<div class="top"><h1>Twin Pad Sequencer v21</h1><button id="connect">Connect MIDI</button><span id="status">Click Connect MIDI to allow access.</span></div>
 
 <details id="devbox" open><summary>MIDI devices</summary>
 <div class="devs">
@@ -146,12 +146,12 @@ details p{margin:6px 0;color:var(--dim)}
 <div class="pads" id="gatepads" hidden><div class="pad"><h2>Gate length · steps 1–8</h2><div class="vgrid" id="gv0"></div></div><div class="pad"><h2>Gate length · steps 9–16</h2><div class="vgrid" id="gv1"></div></div></div>
 
 <details id="rtbox"><summary>MIDI router</summary>
-<p>Direct MIDI routing between devices (max. 8 routes): source, input channel filter (All = no filtering), message types (NT notes, CC, CLK clock / system realtime, ALL everything; ALL is on by default), destination, output channel (All = unchanged, otherwise forced), on / off. Held notes get a note off before a route is changed or switched off. Routes work while MIDI is connected and are saved with the MIDI settings. Virtual ports: the sources “Track 1–4 out” copy a track’s MIDI output (the track’s Instrument output is not affected); the destinations “Track 1–4 transpose” accept Note On messages only: note 60 = no transposition, other notes transpose by note − 60 semitones (not on Drums). Routes are numbered 1 (top) to 8; the coloured number is the colour of the route's toggle button in the options view (Mode, then BPM), which is linked to the On / Off button.</p>
+<p>Direct MIDI routing between devices (max. 8 routes): source, input channel filter (All = no filtering), message types (NT notes, PB pitch bend, AT aftertouch, CC, CLK clock / system realtime, ALL everything; ALL is on by default), destination, output channel (All = unchanged, otherwise forced), on / off. Held notes get a note off before a route is changed or switched off. Routes work while MIDI is connected and are saved with the MIDI settings. Virtual ports: the sources “Track 1–4 out” copy a track’s MIDI output (the track’s Instrument output is not affected); the destinations “Transpose” (all tracks) and “Track 1–4 transpose” accept Note On messages only: note 60 = no transposition, other notes transpose by note − 60 semitones (not on Drums). Routes are numbered 1 (top) to 8; the coloured number is the colour of the route's toggle button in the options view (Mode, then BPM), which is linked to the On / Off button.</p>
 <div id="rtrows"></div></details>
 
 <details><summary>Hardware controls</summary>
-<p><b>Clear mode:</b> press Mode, then Oct− (Pad B top row, button 1; it shows CLR). Oct− (CLR) flashes red; the track buttons, the lane buttons, Extend and the bottom row of the grid flash in purple, the colour of CLR. Press a track button to clear that track, a lane button to clear that lane of the selected track, a bottom-row pad to clear that step, or Extend to clear everything. Clear mode is one-shot and clears notes only (velocity, gate, mutes and loops are kept). Oct− cancels it; any other button cancels it and then does its normal job.</p>
-<p><b>Shuffle mode:</b> press Mode, then Oct+ (Pad B top row, button 2; it shows SHF; while Mode is on, Oct− (CLR) and Oct+ (SHF) have different colours). Oct+ flashes red; the track buttons, the lane buttons, Extend and the bottom row of the grid flash in green, the colour of SHF. Press a bottom-row pad to shuffle that step (its notes get new, different lanes), a lane button to shuffle the notes of that lane within its active region, a track button to shuffle the step order of that track (whole columns of notes change places, so no new chords appear), or Extend (All) to do that for all four tracks. A note moved outside its lane's loop range is kept but not played; a note moved into it is played. Shuffle stays on, so you can press targets again. The number of notes never changes. Oct+ leaves; Play and Swap keep it on; any other button leaves it and then does its normal job.</p>
+<p><b>Clear mode:</b> press Mode, then Oct− (Pad B top row, button 2; it shows CLR). Oct− (CLR) flashes red; the track buttons, the lane buttons, Extend and the bottom row of the grid flash in purple, the colour of CLR. Press a track button to clear that track, a lane button to clear that lane of the selected track, a bottom-row pad to clear that step, or Extend to clear everything. Clear mode is one-shot and clears notes only (velocity, gate, mutes and loops are kept). Oct− cancels it; any other button cancels it and then does its normal job.</p>
+<p><b>Shuffle mode:</b> press Mode, then Oct+ (Pad B top row, button 1; it shows SHF; while Mode is on, Oct− (CLR) and Oct+ (SHF) have different colours). Oct+ flashes red; the track buttons, the lane buttons, Extend and the bottom row of the grid flash in green, the colour of SHF. Press a bottom-row pad to shuffle that step (its notes get new, different lanes), a lane button to shuffle the notes of that lane within its active region, a track button to shuffle the step order of that track (whole columns of notes change places, so no new chords appear), or Extend (All) to do that for all four tracks. A note moved outside its lane's loop range is kept but not played; a note moved into it is played. Shuffle stays on, so you can press targets again. The number of notes never changes. Oct+ leaves; Play and Swap keep it on; any other button leaves it and then does its normal job.</p>
 <p><b>Launchpad models:</b> choose the model of each pad in the MIDI devices section (default LP Mini MK3). LP X uses the same protocol as the Mini MK3 with its own SysEx ID. LP Pro means the Launchpad Pro / Pro MK2 (SysEx ID 0x10, Programmer layout, 6-bit RGB). LP X-Y Mode and LP Drum Mode are for the original Launchpad: the app selects the layout itself. Both use all eight top-row buttons (CC 68h–6Fh) and 4-level red/green LEDs only (blue colours show as green, the dark blue loop range is barely visible, there is no logo LED). X-Y Mode addresses pads as notes row*16+column with the right column on notes 8, 24 … 120; Drum Mode uses the drum-rack layout (grid notes 36–99 in four 4×4 blocks, right column notes 100–107).</p>
 <p><b>Chromatic scale:</b> the lanes are C D E F G A B C like the C major scale (they follow the Root). With a track on Chromatic, Pad B top row buttons 5 and 6 become <b>♭</b> and <b>♯</b> instead of Root −/+. Press ♯, then press a note to sharpen it (or an empty pad to create a sharpened note), or press a Pad B lane button to sharpen every note of that lane. Press ♭ to flatten in the same way. Press the button again to leave the mode. Pressing a sharpened note in flat mode (or the other way round) brings it back to natural. E and B cannot be sharpened, F and C cannot be flattened (ignored). Deleting a note removes its accidental. Sharp notes are drawn lighter and flat notes darker, with ♯ or ♭ on screen.</p>
 <p><b>On-screen edges:</b> every pad on screen has the Launchpad's top row above it, its Novation logo LED, and its right column beside it, with the same functions and LED colours. Click or tap them like the hardware buttons. They also appear around the velocity and gate sliders, so you can switch views from the screen. Pad A's right column picks the track (T1–T4), and Mode, Prob, Gate and Vel open the stepping, gate and velocity modes. Pad B's right column buttons are the lanes (8 at the top, 1 at the bottom).</p>
@@ -162,7 +162,7 @@ details p{margin:6px 0;color:var(--dim)}
 <p><b>Pad A top row:</b> play (while playing: Cue on/off; to stop press Extend, then Play), mute, tempo division −/+ (+ is slower; then press a track button, or Extend for all tracks including drums; the value shows on both pads for 2 s; after Mode these buttons are Len−/Len+: each press changes the sequence length (1–16) by 1 and shows it on Pad B for 2 s; then press a track button to apply it to that track, or Extend for all tracks. They stay active, and the buttons, track buttons and Extend flash, until any other button is pressed. The length is stored per track), tempo −1 / +1 (hold for more than 1.5 s: ±10 every 0.5 s; the tempo shows on the pads for 2 s; with external clock the buttons only show it). <b>Mute</b> toggles a mute mode in which you can press a Pad B right-column button (lane), a Pad A right-column track button (track), a bottom-row pad (all notes in that step on the selected track) or the Extend button (mute the whole app, sequence keeps running). Press Mute again to leave the mode. Clear mode is Mode, then Oct−; shuffle mode is Mode, then Oct+. <b>Pad A right column (top 4):</b> select track 1–4.</p>
 <p><b>Reset and Jump all:</b> Mode, then Mute cues a playhead reset of the selected track; with Jump off, Mode, then Extend (All, flashing), then Mute cues a reset of all tracks, which fires when the selected track loops. With Jump on, Extend toggles Jump all (also while Mode is on): a held bottom-row pad then holds all four tracks on that step until it is released. The sequencer, playhead LEDs and flashing keep running when the tab is in the background.</p>
 <p><b>Options (LED brightness):</b> press Mode, then BPM− or BPM+ (Pad A top row, button 5 or 6; they show Opt). The bottom row of Pad A becomes a horizontal brightness slider for the Launchpad LEDs (leftmost pad dimmest, rightmost pad full); the four grid rows above the middle are MIDI channel sliders for tracks 1–4 across both pads (leftmost = channel 1, rightmost = 16). The channel sliders are dimmed with the LEDs too (only the brightness slider keeps its full range). The on-screen pads are not dimmed. The third row from the bottom of Pad A holds eight route toggle buttons (the row of the Gate button): the left pad toggles MIDI router route 1 (top row of the router), the right pad route 8. Each has its own colour, shared by the numbered route in the MIDI router; bright = on, dim = off. They are linked to the On / Off buttons of the routes. Press Mode again (or any button) to leave.</p>
-<p><b>Pad B top row:</b> Oct − / + (1–2), Scale ◀ / ▶ (3–4), Root − / + (5–6; ♭ / ♯ on a Chromatic track unless Mode is on), swap, extend. Oct, Scale and Root first <i>select</i> a value (press once or repeatedly; it shows on Pad B's note grid), then a destination applies it and ends the selection: Oct → a note, an empty pad (whole step), a lane button, a track button or Extend (all tracks); Scale and Root → a track button or Extend (all tracks). Any other button ends the selection. After Mode, Scale ◀ / ▶ open pattern view. Octave values are absolute (0 resets): the sounding shift is note + lane + track + All; non-zero notes and lanes are magenta, track buttons violet.</p>
+<p><b>Pad B top row:</b> Oct + / − (1–2), Scale ◀ / ▶ (3–4), Root − / + (5–6; ♭ / ♯ on a Chromatic track unless Mode is on), swap, extend. Oct, Scale and Root first <i>select</i> a value (press once or repeatedly; it shows on Pad B's note grid), then a destination applies it and ends the selection: Oct → a note, an empty pad (whole step), a lane button, a track button or Extend (all tracks); Scale and Root → a track button or Extend (all tracks). Any other button ends the selection. After Mode, Scale ◀ / ▶ open pattern view. Octave values are absolute (0 resets): the sounding shift is note + lane + track + All; non-zero notes and lanes are magenta. A selection with no destination is cancelled after 10 s.</p>
 <p><b>Pad A right column, third from the bottom (Vel):</b> toggles the velocity view. Both pads show vertical sliders, one per step, and pressing a pad in a column sets the velocity of all notes in that step (coarse, 8 levels). Use the on-screen sliders for exact values (1–127, default 100). Press the button again to return to the notes.</p>
 <p><b>Pad A right column, below T4 (Prob):</b> toggles the probability view (dim green). Same layout as the velocity view: a column sets the chance, from 13% to 100%, that the step is played (default 100%). Press the bottom pad of a column twice for 0% (never). On-screen sliders give exact values from 0 to 100. All notes of a step play or are skipped together.</p>
 <p><b>Master slider (slider views):</b> in the velocity, gate and probability views the Pad B right column becomes a slider. Pressing one of its buttons sets ALL steps of the selected track to that level (in the probability view press the bottom button twice for 0%). The lit buttons show the average of the steps. On screen it is one vertical slider beside Pad B.</p>
@@ -203,7 +203,7 @@ const SN=Object.keys(SCALES), DRUMS=[36,38,42,46,39,41,47,49];
 const NOTES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const LBL=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B']; // short note names for the lane buttons
 const mk=(scale,oct,ch)=>({lvel:new Uint8Array(128).fill(100),lgate:new Uint8Array(128).fill(50),lprob:new Uint8Array(128).fill(100),fvel:new Uint8Array(8),fgate:new Uint8Array(8),fprob:new Uint8Array(8),kd:false,tp:0,pats:Array(8).fill(null),pi:0,cue:-1,kv:100,km:false,rs:0,acc:new Int8Array(128),no:new Int8Array(128),loct:new Int8Array(8),dir:0,ldir:new Int8Array(8).fill(-1),prob:new Uint8Array(16).fill(100),g:new Uint8Array(16),vel:new Uint8Array(16).fill(100),gate:new Uint8Array(16).fill(50),sm:new Uint8Array(16),ln:new Uint8Array(128),lm:new Uint8Array(8),lo:new Uint8Array(8),hi:new Uint8Array(8).fill(15),scale,oct,ch,mute:false,so:null,port:null,dv:4,jmp:false,len:16,mf:0,mn:1,pl:null,pr:new Uint8Array(8).fill(1)});
-const S={rt:Array.from({length:8},()=>({ii:null,io:null,nt:false,cc:false,clk:false,all:true,fc:-1,ch:-1,on:false,pin:'',port:null,held:new Set()})),ref:-1,ac:-1,pra:new Uint8Array(8).fill(1),lp:null,ap:false,pal:null,mp:0,cueT:0,pcs:null,cue:false,cq:null,oa:0,rx:false,ja:false,sv:null,gl:null,bri:8,dmap:null,vl:null,pm:false,pcp:false,tdm:false,am:0,pv:false,models:['mk3','mk3'],cm:false,sh:false,dl:null,dm:false,gv:false,vv:false,swap:false,mm:false,mall:false,ext:null,sync:false,devs:{},conn:false,mh:false,bpm:120,playing:false,hd:null,arm:null,sel:0,root:0,tracks:[mk('Minor pentatonic',0,0),mk('Minor pentatonic',0,1),mk('Minor pentatonic',0,2),mk('Drums',0,9)]};
+const S={rt:Array.from({length:8},()=>({ii:null,io:null,nt:false,pb:false,at:false,cc:false,clk:false,all:true,fc:-1,ch:-1,on:false,pin:'',port:null,held:new Set()})),ref:-1,ac:-1,pra:new Uint8Array(8).fill(1),lp:null,ap:false,pal:null,mp:0,cueT:0,pcs:null,cue:false,cq:null,oa:0,rx:false,ja:false,sv:null,gl:null,bri:8,dmap:null,vl:null,pm:false,pcp:false,tdm:false,am:0,pv:false,models:['mk3','mk3'],cm:false,sh:false,dl:null,dm:false,gv:false,vv:false,swap:false,mm:false,mall:false,ext:null,sync:false,devs:{},conn:false,mh:false,bpm:120,playing:false,hd:null,arm:null,sel:0,root:0,tracks:[mk('Minor pentatonic',0,0),mk('Minor pentatonic',0,1),mk('Minor pentatonic',0,2),mk('Drums',0,9)]};
 const cur=()=>S.tracks[S.sel];
 /* Drum map: S.dmap = null (default) or {name, m:[8 x {l:label, n:note, c:channel 0-15 or null}]} */
 const DLB=['BD','SD','CH','OH','CP','LT','MT','CR'];
@@ -357,9 +357,11 @@ function attach(){
 /* ---------- MIDI router: S.rt[0..7] = {ii,io (saved {id,name}), nt,cc,clk,all (default on), fc (input channel filter, -1 = all), ch (forced output channel, -1 = unchanged), on; runtime pin (input id), port (MIDIOutput), held (Set of outCh<<7|note still sounding)} ---------- */
 /* Virtual track ports (v19): sources "Track n out" (copy of the track's MIDI output), destinations "Track n transpose" (Note On: transposition = note - 60 semitones; Note Off ignored) */
 const VO=[0,1,2,3].map(i=>({id:'vo:'+i,name:'Track '+(i+1)+' out'}));
-const VT=[0,1,2,3].map(i=>({id:'vt:'+i,name:'Track '+(i+1)+' transpose',send(d,ts){
- const f=()=>{if((d[0]&0xF0)!==0x90||!(d[2]>0))return;const t=S.tracks[i],v=(d[1]&127)-60;if(t.tp!==v){t.tp=v;say('Track '+(i+1)+' transposition '+(v>0?'+':'')+v+' semitones.');}};
- const w=ts?ts-performance.now():0;if(w>1)setTimeout(f,w);else f();}}));
+const vtPort=(id,name,label,list)=>({id,name,send(d,ts){
+ const f=()=>{if((d[0]&0xF0)!==0x90||!(d[2]>0))return;const v=(d[1]&127)-60,ch=list().filter(t=>t.tp!==v);if(!ch.length)return;ch.forEach(t=>t.tp=v);say(label+' transposition '+(v>0?'+':'')+v+' semitones.');};
+ const w=ts?ts-performance.now():0;if(w>1)setTimeout(f,w);else f();}});
+// "Transpose" sets all tracks (tp is ignored on the Drums scale); it is listed before the per-track ports
+const VT=[vtPort('vt:all','Transpose','All tracks',()=>S.tracks),...[0,1,2,3].map(i=>vtPort('vt:'+i,'Track '+(i+1)+' transpose','Track '+(i+1),()=>[S.tracks[i]]))];
 const VSO=VO.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''),VDO=VT.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
 const tapOn=ti=>S.rt.some(r=>r.on&&r.pin==='vo:'+ti&&r.port);
 function tsend(tr,ti,m,t){if(tr.port)tr.port.send(m,t);routeMsg('vo:'+ti,m,t);} // the track's instrument output plus the virtual output
@@ -381,7 +383,7 @@ function routeMsg(id,d,ts){
  S.rt.forEach(r=>{
   if(!r.on||r.pin!==id||!r.port)return;
   if(ch&&r.fc>=0&&(s&15)!==r.fc)return; // input channel filter (system messages have no channel)
-  const k=s>=0xF8?r.clk:ty===0x80||ty===0x90?r.nt:ty===0xB0?r.cc:false; // other messages (pitch bend, program change, aftertouch, SysEx, ...) only with ALL
+  const k=s>=0xF8?r.clk:ty===0x80||ty===0x90?r.nt:ty===0xB0?r.cc:ty===0xE0?r.pb:ty===0xA0||ty===0xD0?r.at:false; // AT = poly and channel pressure; other messages (program change, SysEx, ...) only with ALL
   if(!(r.all||k))return;
   let m=d;if(r.ch>=0&&ch){m=Uint8Array.from(d);m[0]=ty|r.ch;}
   if(ch){const hk=((m[0]&15)<<7)|(m[1]&127);if(ty===0x90&&m[2]>0)r.held.add(hk);else if(ty===0x80||ty===0x90)r.held.delete(hk);} // notes still sounding on the destination
@@ -398,9 +400,9 @@ function rtBuild(){
  const box=$('#rtrows'),chs='<option value="-1">All</option>'+[...Array(16)].map((_,i)=>`<option value="${i}">${i+1}</option>`).join('');
  S.rt.forEach((r,n)=>{
   const row=document.createElement('div');row.className='rtr';
-  row.innerHTML=`<span class="rtn" style="--rc:${css(RC[n])}" title="Route ${n+1}">${n+1}</span><select class="rti" aria-label="Route ${n+1} source"><option value="">Source</option>${VSO}</select><select class="rtf" aria-label="Route ${n+1} input channel filter" title="Input channel filter (All = no filtering)">${chs}</select><div class="mt">${[['nt','NT','Note messages'],['cc','CC','Control change messages'],['clk','CLK','Clock and system realtime messages'],['all','ALL','All messages']].map(([k,l,t])=>`<button class="tg" data-k="${k}" title="${t}" aria-pressed="false">${l}</button>`).join('')}</div><select class="rto" aria-label="Route ${n+1} destination"><option value="">Destination</option>${VDO}</select><select class="rtc" aria-label="Route ${n+1} output channel" title="Output channel (All = unchanged)">${chs}</select><button class="tg en" data-k="on" title="Route on / off" aria-pressed="false">Off</button>`;
+  row.innerHTML=`<span class="rtn" style="--rc:${css(RC[n])}" title="Route ${n+1}">${n+1}</span><select class="rti" aria-label="Route ${n+1} source"><option value="">Source</option>${VSO}</select><select class="rtf" aria-label="Route ${n+1} input channel filter" title="Input channel filter (All = no filtering)">${chs}</select><div class="mt">${[['nt','NT','Note messages'],['pb','PB','Pitch bend messages'],['at','AT','Aftertouch messages (channel and polyphonic)'],['cc','CC','Control change messages'],['clk','CLK','Clock and system realtime messages'],['all','ALL','All messages']].map(([k,l,t])=>`<button class="tg" data-k="${k}" title="${t}" aria-pressed="false">${l}</button>`).join('')}</div><select class="rto" aria-label="Route ${n+1} destination"><option value="">Destination</option>${VDO}</select><select class="rtc" aria-label="Route ${n+1} output channel" title="Output channel (All = unchanged)">${chs}</select><button class="tg en" data-k="on" title="Route on / off" aria-pressed="false">Off</button>`;
   row.querySelector('.rti').onchange=e=>{rtSilence(r);const v=e.target.value,p=v.startsWith('vo:')?VO[+v.slice(3)]:acc&&acc.inputs.get(v);r.ii=p?{id:p.id,name:p.name}:null;rtApply();};
-  row.querySelector('.rto').onchange=e=>{rtSilence(r);const v=e.target.value,p=v.startsWith('vt:')?VT[+v.slice(3)]:acc&&acc.outputs.get(v);r.io=p?{id:p.id,name:p.name}:null;rtApply();};
+  row.querySelector('.rto').onchange=e=>{rtSilence(r);const v=e.target.value,p=v.startsWith('vt:')?VT.find(x=>x.id===v):acc&&acc.outputs.get(v);r.io=p?{id:p.id,name:p.name}:null;rtApply();};
   row.querySelector('.rtf').onchange=e=>{rtSilence(r);r.fc=+e.target.value;persist();};
   row.querySelector('.rtc').onchange=e=>{rtSilence(r);r.ch=+e.target.value;persist();};
   row.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{if(b.dataset.k==='nt'||b.dataset.k==='all'||b.dataset.k==='on')rtSilence(r);r[b.dataset.k]=!r[b.dataset.k];rtApply();});
@@ -445,7 +447,8 @@ const glOn=(r,k,i)=>{const g=S.gl;if(!g||r<1||r>5)return false;
  if(k>6||k===3)return false;return(FNT[g.c[k<3?0:1]]||FNT[' '])[(5-r)*3+(k<3?k:k-4)]==='1';}; // glyph rows 5..1 (one row above the bottom), columns 0-2 and 4-6
 const RN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const SAB={'Minor pentatonic':'P-','Major pentatonic':'P+','Ionian':'IO','Dorian':'DO','Phrygian':'PH','Lydian':'LD','Mixolydian':'MX','Aeolian':'AE','Locrian':'LO','Chromatic':'CH','Drums':'Dr'};
-function ctrl(i,n){ctrlX(i,n);}
+const ob=(i,k)=>i===1&&k<3?3-k:k; // Pad B top row: Oct+ sits left of Oct−; position <-> internal button number (1 = Oct−, 2 = Oct+)
+function ctrl(i,n){ctrlX(i,n>90?90+ob(i,n-90):n);}
 function ctrlUp(){bpmHoldStop();} // releasing a button ends a BPM hold
 function ctrlX(i,n){ // Key mode only lets a few buttons through
  if(!S.km||S.pm)return ctrl0(i,n);
@@ -509,12 +512,13 @@ function selStart(k,d){
  S.arm=null;S.ext=null;S.mm=false;S.vv=false;S.gv=false;S.pv=false;S.am=0;S.dm=false;S.cm=false;S.tdm=false;S.pm=false;S.pcp=false;S.dl=null;S.vl=null;
  if(!S.sv||S.sv.k!==k)S.sv={k,v:k==='scl'?SN.indexOf(t.scale):k==='div'?t.dv:k==='len'?t.len:0};
  const s=S.sv;
+ clearTimeout(selT);if(k!=='len')selT=setTimeout(()=>{if(S.sv===s){selEnd();say('Selection cancelled.');render();}},10000); // Oct, Scale, Root, Div un-toggle after 10 s without a destination
  if(k==='oct')s.v=Math.max(-3,Math.min(3,s.v+d));else if(k==='scl')s.v=(s.v+d+SN.length)%SN.length;else if(k==='div')s.v=Math.max(0,Math.min(DV.length-1,s.v+d));else if(k==='len')s.v=Math.max(1,Math.min(16,s.v+d));else s.v+=d;
  glSet();
  say(k==='oct'?'Octave selection: press a note, a step (empty pad), a lane, a track or All (Extend).':'Press a track button or All (Extend) to apply.');
  render();
 }
-let glT=0;
+let glT=0,selT=0;
 function glSet(){ // the selection shown on Pad B's note grid for 2 s; the selection itself stays active
  const s=S.sv;clearTimeout(glT);if(!s){S.gl=null;return;}
  glT=setTimeout(()=>{if(S.gl){S.gl=null;render();}},2000);
@@ -770,7 +774,7 @@ function laneBtn(r){
  S.arm=a&&a.r===r?null:{r,first:null,old:[t.lo[r],t.hi[r]]};
  render();
 }
-// Clear mode: Mode, then Oct− (Pad B top row 1, labelled CLR); afterwards press a track button, a lane button, a bottom-row pad or Extend (all). One-shot, clears notes only.
+// Clear mode: Mode, then Oct− (Pad B top row 2, labelled CLR); afterwards press a track button, a lane button, a bottom-row pad or Extend (all). One-shot, clears notes only.
 function cmBtn(){offAll();
  const a=S.arm,t=cur();
  if(a&&a.first!==null){t.lo[a.r]=a.old[0];t.hi[a.r]=a.old[1];}
@@ -793,7 +797,7 @@ function clearStep0(t,step){ // all lanes of the selected track; a held note cov
 function clearTrack(k){const q=cueOr({top:[[1,1]],rt:[[0,k]]},()=>wipe(S.tracks[k]));if(q!==2)S.cm=false;render();}
 function clearLane(r){const t=cur(),q=cueOr({top:[[1,1]],rt:[[1,7-r]]},()=>wipe(t,r));if(q!==2)S.cm=false;render();}
 function clearAll(){const q=cueOr({top:[[1,1],[0,8],[1,8]]},()=>S.tracks.forEach(t=>wipe(t)));if(q!==2)S.cm=false;render();}
-// Shuffle: Mode, then Oct+ (Pad B top row 2, labelled SHF). Targets: bottom-row pad (step), lane button, track button, Extend (all tracks). Moves existing notes only; stays on.
+// Shuffle: Mode, then Oct+ (Pad B top row 1, labelled SHF). Targets: bottom-row pad (step), lane button, track button, Extend (all tracks). Moves existing notes only; stays on.
 function shfBtn(){offAll();
  const a=S.arm,t=cur();
  if(a&&a.first!==null){t.lo[a.r]=a.old[0];t.hi[a.r]=a.old[1];}
@@ -876,6 +880,7 @@ function topCol0(i,k){
   // BPM buttons enter / show tempo divider mode
   if(S.km&&!((i===0&&(k===1||k===2))||k===7||k===8||(i===1&&k<=6)))col=[0,0,0]; // Mode + Root: this track only; Key mode greys out unused buttons // flat / sharp buttons
  if(S.dm&&!S.km&&i===1&&k<=2)col=k===1?FC.clr:FC.shf; // Mode: Oct− = CLR, Oct+ = SHF
+ else if(i===1&&((k===1&&cur().oct>0)||(k===2&&cur().oct<0)))col=col.map(v=>v>>3); // octave shift of the selected track: the opposite Oct button is dimmed
  
  return col;
 }
@@ -884,7 +889,7 @@ function rightCol1(i,k){const c=rightCol0(i,k); // Key
  if(S.km){if(i===1){const v=cur().kv||100,r=7-k,lv=Math.round((r+1)*127/8);let top=-1;for(let q=0;q<8;q++)if(Math.round((q+1)*127/8)<=v)top=q;return lv<=v?(r===top?[90,30,127]:[34,0,60]):[6,0,12];}if(i===0&&k>=4&&k<=6&&!S.dm&&!S.pm)return[0,0,0];}return c;}
 function rightCol0(i,k){
  const t=cur(),r=7-k;let col=[0,0,0];
- if(i===0&&k<4){const bc=S.tracks[k].oct?[100,60,127]:TC[k];col=S.cm?[127,40,0]:mm()&&S.tracks[k].mute?[127,0,0]:k===S.sel?bc:bc.map(v=>v>>3);} // violet = track octave shift
+ if(i===0&&k<4){const bc=TC[k];col=S.cm?[127,40,0]:mm()&&S.tracks[k].mute?[127,0,0]:k===S.sel?bc:bc.map(v=>v>>3);} // always the track colour, as in the grid
  if(i===0&&k===5)col=S.gv?[0,60,127]:[0,12,45];
  if(i===0&&k===7)col=S.dm?[100,127,0]:[30,40,0];
  if(i===0&&k===4)col=S.pv?[30,127,60]:[10,40,20];
@@ -921,7 +926,7 @@ function led(i){
   const rt=isRoot(t,r),sb=span(t,r,step),tie=sb>=0&&sb<step,anc=!!(S.ext&&S.ext.a&&S.ext.a.r===r&&S.ext.a.s===step),ac=on&&t.scale==='Chromatic'?t.acc[r*16+step]:0;
   add((r+1)*10+k+1,anc?[100,127,127]:S.cm&&r===0?flc(FC.clr):S.sh&&r===0?flc(FC.shf):mm()&&r===0?(t.sm[step]?[127,0,0]:flc(FC.mute)):t.jmp&&r===0&&step<t.len&&!on&&!hd?flc([0,70,90]):step>=t.len?(on?c.map(v=>v>>3):[0,0,0]):on&&hd?[127,127,127]:on?(t.no[r*16+step]? [127,35,110] : t.lm[r]||t.sm[step]?c.map(v=>v>>2):accCol(c,ac)):tie?(hd?[90,90,90]:c.map(v=>(v*(t.lm[r]?.1:.4))|0)):hd?[16,16,22]:edge?[0,45,120]:inr?[0,0,k%4===0?20:12]:rt?[0,k%4===0?22:14,0]:k%4===0?[4,4,6]:[0,0,0]);
  }
- for(let k=1;k<=8;k++)add(90+k,topCol(i,k));
+ for(let k=1;k<=8;k++)add(90+k,topCol(i,ob(i,k)));
  for(let k=0;k<8;k++)add((8-k)*10+9,rightCol(i,k));
  add(99,i===0?[24,0,0]:[0,24,0]); // Novation logo: dim red = Pad A role, dim green = Pad B role
  padSend(pi,sp,S.tdm?PEX:null);
@@ -965,8 +970,8 @@ function makeMaster(d,kind){
 }
 function edges(box,i,sliders,kind){ // top row and logo; for slider panels also the right column
  for(let k=1;k<=8;k++){
-  const b=document.createElement('button');b.className='tb';b.dataset.i=i;b.dataset.k=k;b.title=TT[i][k-1];
-  b.setAttribute('aria-label',`${TT[i][k-1]} (top row button ${k})`);
+  const b=document.createElement('button');b.className='tb';b.dataset.i=i;b.dataset.k=k;b.title=TT[i][ob(i,k)-1];
+  b.setAttribute('aria-label',`${TT[i][ob(i,k)-1]} (top row button ${k})`);
   b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();ctrl(i,90+k);};
   b.onpointerup=b.onpointercancel=b.onpointerleave=()=>ctrlUp(); // character display ends when the button is released
   b.onclick=e=>{if(e.detail===0){ctrl(i,90+k);setTimeout(ctrlUp,700);}};
@@ -1066,9 +1071,9 @@ function ui(){
 function draw(){
  const t=cur();
  $('#notepads').hidden=S.vv||S.gv||S.pv;$('#velpads').hidden=!S.vv;$('#gatepads').hidden=!S.gv;$('#probpads').hidden=!S.pv;
- document.querySelectorAll('.tb').forEach(b=>{const i=+b.dataset.i,k=+b.dataset.k,c=topCol(i,k);
+ document.querySelectorAll('.tb').forEach(b=>{const i=+b.dataset.i,k=+b.dataset.k,c=topCol(i,ob(i,k));
   b.style.background=c[0]||c[1]||c[2]?css(c):'';
-  b.textContent=topLbl(i,k);b.title=topTtl(i,k);});
+  b.textContent=topLbl(i,ob(i,k));b.title=topTtl(i,ob(i,k));});
  document.querySelectorAll('.rb').forEach(b=>{const i=+b.dataset.i,k=+b.dataset.k,c=rightCol(i,k);
   b.style.background=c[0]||c[1]||c[2]?css(c):'';b.textContent=rightLbl(i,k);
   if(i===1)b.title=S.pm?'Pattern loop of a track (Lp) or of all tracks: press, then the start and end pattern; press again to cancel (before choosing: clear)':S.km?`Set key velocity to ${b.textContent}`:S.am?`${S.am>0?'Sharpen':'Flatten'} every note in this lane`:S.vv||S.gv||S.pv?`Set all steps to ${b.textContent}`:`Lane ${8-k} (${b.textContent}): loop start/end (mute in mute mode, select in stepping mode, clear in clear mode)`;});
@@ -1191,7 +1196,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||0));
 const plLoad=v=>Array.isArray(v)&&v.length===2?[clamp(v[0],0,7),clamp(v[1],0,7)].sort((a,b)=>a-b):null;
 function ser(part='all'){ // part: 'all', 'midi' (devices, models, clock, per-track output and channel) or 'ptn' (everything else)
  const m=part!=='ptn',p=part!=='midi',d={app:'twin-pad-sequencer',v:1};
- if(m)Object.assign(d,{bri:S.bri,conn:S.conn,sync:S.sync,models:S.models,devs:S.devs,dmap:S.dmap?dmOut():null,rt:S.rt.map(r=>({i:r.ii,o:r.io,nt:r.nt,cc:r.cc,clk:r.clk,all:r.all,fc:r.fc,ch:r.ch,on:r.on}))});
+ if(m)Object.assign(d,{bri:S.bri,conn:S.conn,sync:S.sync,models:S.models,devs:S.devs,dmap:S.dmap?dmOut():null,rt:S.rt.map(r=>({i:r.ii,o:r.io,nt:r.nt,pb:r.pb,at:r.at,cc:r.cc,clk:r.clk,all:r.all,fc:r.fc,ch:r.ch,on:r.on}))});
  if(p)Object.assign(d,{bpm:S.bpm,root:S.root,sel:S.sel,swap:S.swap,oa:S.oa,ap:S.ap?1:0,pal:S.pal,pra:[...S.pra]});
  d.tracks=S.tracks.map(t=>{const o={};
   if(m){o.ch=t.ch;o.so=t.so;}
@@ -1205,7 +1210,7 @@ function apply(d){
  if('bri' in d)S.bri=clamp(d.bri,1,8);if('bpm' in d)S.bpm=clamp(d.bpm||120,30,300);if('root' in d)S.root=clamp(d.root,0,11);if('oa' in d)S.oa=clamp(d.oa,-3,3);if('ap' in d)S.ap=!!d.ap;if('pal' in d)S.pal=plLoad(d.pal);if(Array.isArray(d.pra)){S.pra.fill(1);d.pra.slice(0,8).forEach((v,k)=>S.pra[k]=clamp(v,0,7));}if('sel' in d)S.sel=clamp(d.sel,0,3);if('sync' in d)S.sync=!!d.sync;if('swap' in d)S.swap=!!d.swap;if('len' in d)S.tracks.forEach(x=>x.len=clamp(d.len??16,1,16)); // old files: one length for all tracks
  if(d.devs&&typeof d.devs==='object')S.devs=d.devs;
  if('dmap' in d)S.dmap=d.dmap?dmParse(d.dmap):null;
- if(Array.isArray(d.rt))S.rt.forEach((r,n)=>{const x=d.rt[n];if(!x)return;const rd=v=>v&&typeof v==='object'&&(v.id||v.name)?{id:String(v.id||''),name:String(v.name||'')}:null,cc=v=>v>=0&&v<16?Math.round(v):-1;rtSilence(r);r.ii=rd(x.i);r.io=rd(x.o);['nt','cc','clk','on'].forEach(k=>r[k]=!!x[k]);r.all=x.all===undefined?true:!!x.all;r.fc=cc(x.fc);r.ch=cc(x.ch);});
+ if(Array.isArray(d.rt))S.rt.forEach((r,n)=>{const x=d.rt[n];if(!x)return;const rd=v=>v&&typeof v==='object'&&(v.id||v.name)?{id:String(v.id||''),name:String(v.name||'')}:null,cc=v=>v>=0&&v<16?Math.round(v):-1;rtSilence(r);r.ii=rd(x.i);r.io=rd(x.o);['nt','pb','at','cc','clk','on'].forEach(k=>r[k]=!!x[k]);r.all=x.all===undefined?true:!!x.all;r.fc=cc(x.fc);r.ch=cc(x.ch);});
  if(Array.isArray(d.models))S.models=[0,1].map(i=>{const mo=d.models[i]==='legacy'?'xy':d.models[i];return MODELS[mo]?mo:'mk3';});
  (d.tracks||[]).slice(0,4).forEach((t,i)=>{
   const o=S.tracks[i];

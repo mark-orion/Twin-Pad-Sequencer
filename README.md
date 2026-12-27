@@ -2,7 +2,7 @@
 
 This step sequencer runs in your web browser and is played with one or two Novation Launchpads. It sends MIDI notes to synthesizers or a DAW. It is a single self-contained HTML file with vanilla JavaScript, no build step and no dependencies. It also works with mouse or touch only, with no Launchpad at all.
 
-Current version: **v20**.
+Current version: **v21**.
 
 ## Disclaimer
 This app was created with AI assistance. The code is modified and edited manually as well. This app does not contain any trackers or malware and can run completely offline without any interaction with the internet. After asking for permission from the user, the software is able to interact with MIDI devices connected to or MIDI software running on the host system.
@@ -36,8 +36,8 @@ On first connect the app tries to pick the ports for you: the first Launchpad fo
 ### Pitch
 - **Scales** per track: minor and major pentatonic, the seven diatonic modes (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian), **Chromatic** and **Drums** (General MIDI drum map). A shared **Root** note applies to all tracks, and each track can be shifted from it separately.
 - **Sharps and flats** on the Chromatic scale. Lanes run C D E F G A B C. Single notes or whole lanes can be sharpened or flattened, following the rule that E and B cannot be sharpened and F and C cannot be flattened.
-- **Octave control at four levels**, each from −3 to +3: per note, lane, track and All. The values are absolute, add up and are marked in colour.
-- **Selection buttons** (Oct, Scale, Root, Div, Len): select a value, shown on the pad's note grid, then apply it to a note, step, lane, track or all tracks.
+- **Octave control at four levels**, each from −3 to +3: per note, lane, track and All. The values are absolute and add up; shifted notes and lanes are marked in colour, and a dimmed Oct+ or Oct− button shows the selected track's shift.
+- **Selection buttons** (Oct, Scale, Root, Div, Len): select a value, shown on the pad's note grid, then apply it to a note, step, lane, track or all tracks. An unused Div, Oct, Scale or Root selection cancels after 10 seconds.
 - **Key mode:** both pads become keyboards or drum pads for the selected track, for playing by hand. Pad A sounds while held, Pad B latches or retriggers in step time.
 - **Custom drum maps** (JSON): note, two-letter label and optional MIDI channel for each drum lane.
 - **MIDI channel** and **instrument output** per track, so several instruments can play at once. Drums default to channel 10.
@@ -60,7 +60,7 @@ On first connect the app tries to pick the ports for you: the first Launchpad fo
   | LP Drum Mode | Original Launchpad, Drum Rack layout |
 
   The Launchpad Pro MK3 is not supported.
-- **MIDI router:** up to eight routes forward notes, CC, clock / system realtime or all messages directly between connected devices, with an input channel filter and an optional forced output channel. Held notes are released when a route is changed or disabled. **Virtual track ports:** the sources Track 1–4 out copy a track's MIDI output without affecting its Instrument output, and the destinations Track 1–4 transpose accept Note On messages only (note 60 = no transposition, otherwise note − 60 semitones). Routes are numbered 1–8 with their own colours; eight matching toggle buttons on Pad A (options view) switch them on and off. Foldable section above Hardware controls.
+- **MIDI router:** up to eight routes forward notes, pitch bend, aftertouch, CC, clock / system realtime or all messages directly between connected devices, with an input channel filter and an optional forced output channel. Held notes are released when a route is changed or disabled. **Virtual track ports:** the sources Track 1–4 out copy a track's MIDI output without affecting its Instrument output, and the destinations Transpose (all tracks except drums) and Track 1–4 transpose accept Note On messages only (note 60 = no transposition, otherwise note − 60 semitones). Routes are numbered 1–8 with their own colours; eight matching toggle buttons on Pad A (options view) switch them on and off. Foldable section above Hardware controls.
 - **Character display** on the pads shows selected values and the tempo. **LED brightness** and **MIDI channel** sliders are in the options view.
 - **Everything on the hardware is also on screen.** The on-screen pads mirror the Launchpad LEDs and buttons, and the layout adapts to phones, tablets and desktops, including phone landscape.
 

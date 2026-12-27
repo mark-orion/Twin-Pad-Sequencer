@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin Pad tutorial v21</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--fg:#1d2127;--dim:#5b6370;--line:#d5d9e0}
+@media (prefers-color-scheme:dark){:root{--bg:#14161b;--fg:#e8eaee;--dim:#9aa1ad;--line:#2d323c}}
+body{margin:0 auto;max-width:52rem;padding:1.5rem 1rem 4rem;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+h1{font-size:2rem;margin:0}h2{margin:3rem 0 .5rem;padding-top:1rem;border-top:4px solid var(--c,#ffb020)}h3{margin:1.5rem 0 .3rem;font-size:1.05rem}
+nav{columns:2;margin:1.5rem 0}nav a{display:block;color:inherit}
+kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 .35em;font:600 .85em system-ui;white-space:nowrap}
+figure{margin:1rem 0}figcaption{color:var(--dim);font-size:.9rem;margin-top:.4rem}
+.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem}
+.pad{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;background:#0d0e11;padding:8px;border-radius:12px;align-content:start;width:100%;max-width:24rem;box-sizing:border-box}
+.pad i{aspect-ratio:1;border-radius:4px;background:#1f232b;color:#fff;font:600 9px/1.05 system-ui;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;text-shadow:0 1px 2px #000}
+.pad b{position:absolute;top:-6px;right:-5px;z-index:1;background:#fff;color:#000;text-shadow:none;border-radius:9px;min-width:15px;height:15px;font:700 10px/15px system-ui;text-align:center}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid var(--line);padding:.35rem .5rem;vertical-align:top}
+svg{width:100%;height:auto;font:14px system-ui;fill:currentColor}
+.route{display:flex;flex-wrap:wrap;gap:4px}.route span{border:1px solid var(--line);border-radius:6px;padding:.15rem .5rem;font-size:.85rem}.route .on{background:#1f4f6b;border-color:#3a9ad6;color:#fff}.route span:first-child{background:#c00;color:#fff}
+@media print{:root{color-scheme:light;--bg:#fff;--fg:#1d2127;--dim:#5b6370;--line:#d5d9e0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{max-width:none;padding:0;font-size:11pt}
+section,figure,table,pre,li,ol,ul{break-inside:avoid}p,li{orphans:3;widows:3}figure{margin:.6rem 0}.pad{max-width:19rem}section h2{margin-top:.8rem}.fit{font-size:9.5pt;line-height:1.4}.fit .pad{max-width:16rem}.fit h3{margin:.6rem 0 .1rem}.fit p,.fit ul{margin:.35rem 0}h2,h3{break-after:avoid}h2{margin-top:1.5rem}.pads{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
+</style>
+</head>
+<body>
+<h1>Twin Pad tutorial v21</h1>
+<p>Build a beat, add a bass line and learn to play it live. This tutorial follows version 21. Each lesson builds on the one before.</p>
+<p>In the pictures, a white number shows the order in which to press. Everything also works on screen with a mouse or finger.</p>
+<nav>
+<a href="#l1">1. Connect</a><a href="#l2">2. Meet the pads</a><a href="#l3">3. Your first beat</a><a href="#l4">4. A bass line</a><a href="#l5">5. Feel and length</a><a href="#l6">6. Movement</a><a href="#l7">7. Patterns</a><a href="#l8">8. Playing live</a><a href="#l9">9. Going further</a><a href="#l10">10. Options view</a><a href="#l11">11. MIDI router</a><a href="#l12">12. Save your work</a><a href="#l13">13. Drum map files</a>
+</nav>
+
+<h2 id="l1">1. Connect</h2>
+<p>Twin Pad sends MIDI notes. It makes no sound itself, so you need a synthesizer or DAW. One or two Launchpads are optional.</p>
+<figure><svg viewBox="0 0 620 90" role="img" aria-label="Launchpads connect both ways to Twin Pad, which sends notes to a synth or DAW">
+<g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="20" width="160" height="50" rx="8"/><rect x="230" y="20" width="160" height="50" rx="8"/><rect x="458" y="20" width="160" height="50" rx="8"/><path d="M168 45H224M176 39l-8 6 8 6M216 39l8 6-8 6M396 45H450M442 39l8 6-8 6"/></g>
+<g text-anchor="middle"><text x="82" y="50">Launchpads</text><text x="310" y="50">Twin Pad</text><text x="538" y="50">Synth or DAW</text></g></svg></figure>
+<ol>
+<li>Open the app in Chrome, Edge or Chromium (on iOS use MIDIWeb).</li>
+<li>Best use a browser profile that loads no extensions and has no synchronization enabled.</li>
+<li>Press <kbd>Connect MIDI</kbd> and allow MIDI access, including SysEx.</li>
+<li>Under <b>MIDI devices</b>, choose each Launchpad’s <b>MIDI</b> port (not DAW) and its model.</li>
+<li>Select a track, then choose its <b>Instrument output</b> in the settings row. Do this for every track you want to hear. Track 4 is for drums and uses channel 10 by default.</li>
+</ol>
+
+<h2 id="l2" style="--c:#2bd">2. Meet the pads</h2>
+<p>Pad A shows steps 1–8 and Pad B shows steps 9–16. Across is time, up is pitch. The bottom row is the lowest note.</p>
+<figure data-pads='{"rows":["","","","","","","",""]}'><figcaption>Top rows hold functions. Pad A’s right column picks the track and view. Pad B’s right column has one button per note lane.</figcaption></figure>
+<p>With a single Launchpad, <kbd>Swap</kbd> moves it between the two halves.<br>
+<kbd>Swap</kbd> can also be used to swap the pad layouts in the case the connected Launchpads appear in the wrong order.</p>
+
+<h2 id="l3" style="--c:#7fc21e">3. Your first beat</h2>
+<p>Press <kbd>T4</kbd> for the drum track. From the bottom, the first three lanes are kick, snare and closed hi-hat. Press pads to match this picture, then press <kbd>Play</kbd>.</p>
+<figure data-pads='{"c":"#78e61e","rows":["","","","","","a.a.a.a.","....a...","a...a..."],"a":{"T4":1,"Play":2}}'><figcaption>Both pads get the same pattern: kick on every beat, snare on beats 2 and 4, hi-hat on eighth notes.</figcaption></figure>
+<p><b>To stop:</b> press <kbd>Extend</kbd>, then <kbd>Play</kbd>. While running, Play alone does something else (lesson 8). <b>Tempo:</b> <kbd>BPM−</kbd> and <kbd>BPM+</kbd>, or the BPM field.</p>
+
+<h2 id="l4">4. A bass line</h2>
+<p>Press <kbd>T1</kbd> and enter these notes. The grid now shows track 1 in amber; your drums keep playing.</p>
+<figure data-pads='{"c":"#ff8c00","rows":["","","","","......a.","...a....",".....a..","a.a....."],"a":{"T1":1}}'><figcaption>A short riff in C minor pentatonic.</figcaption></figure>
+<h3>Change the sound of it</h3>
+<p><kbd>Oct+</kbd>/<kbd>Oct−</kbd>, <kbd>Scale</kbd> and <kbd>Root</kbd> work in two moves: choose a value, then choose where it goes. Press a track button, or <kbd>All</kbd> (the Extend button). An unused choice cancels after 10 seconds.</p>
+<figure data-pads='{"c":"#ff8c00","rows":["","","","","","","",""],"a":{"Oct−":1,"T1":2}}'><figcaption>Drop the bass one octave: Oct− once, then T1. Oct+ is now dimmed on the real pad to show that the track is shifted down. To reset, press Oct+ then Oct− (value 0), then T1.</figcaption></figure>
+
+<h2 id="l5" style="--c:#c63fa6">5. Feel and length</h2>
+<h3>Velocity, gate and probability</h3>
+<p>Press <kbd>Vel</kbd> (loudness), <kbd>Gate</kbd> (note length) or <kbd>Prob</kbd> (chance of playing). Each column is now one step: press higher for more. Press the same button to return.</p>
+<figure data-pads='{"c":"#8a63c4","rows":["a.......","a.......","a...a...","a...a...","a.a.a.a.","a.a.a.a.","aaaaaaaa","aaaaaaaa"],"a":{"Vel":1}}'><figcaption>Velocity view with accents on the beats. On Pad B the right column sets all 16 steps at once.</figcaption></figure>
+<h3>Held notes</h3>
+<p>Press <kbd>Extend</kbd>, press a note, then a later step in the same lane. The dimmer pads show the note being held. Press Extend again to finish.</p>
+<figure data-pads='{"c":"#ff8c00","one":1,"rows":["","","","","","","","addd...."],"a":{"Extend":1},"n":{"7,0":2,"7,3":3}}'></figure>
+
+<h2 id="l6" style="--c:#2bd">6. Movement</h2>
+<h3>Loops per lane</h3>
+<p>Press a lane button on Pad B, then a start pad and an end pad in that lane. A lane with 6 steps drifts against lanes with 16.</p>
+<figure data-pads='{"rows":["","","","","","bnnnnb..","",""],"n":{"5,0":2,"5,5":3},"lane":5}'><figcaption>Lane 3 (the hi-hat on the drum track) loops steps 1–6.</figcaption></figure>
+<h3>Stepping modes and Jump</h3>
+<p>Press <kbd>Mode</kbd>, then <kbd>T1</kbd> forward, <kbd>T2</kbd> reverse, <kbd>T3</kbd> ping-pong, <kbd>T4</kbd> random or <kbd>Prob</kbd> random walk. Press Mode again to leave.</p>
+<p><kbd>Mode</kbd>, <kbd>Gate</kbd>, <kbd>Mode</kbd> switches <b>Jump</b> on: hold a bottom-row pad to stutter on that step. Repeat to switch it off.</p>
+
+<h2 id="l7" style="--c:#7fc21e">7. Patterns</h2>
+<p>Each track has 8 patterns. Press <kbd>Mode</kbd>, then <kbd>Scale◀</kbd> or <kbd>▶</kbd> to see them.</p>
+<figure data-pads='{"one":1,"rows":["1.......","2.......","3.......","4.......","ffffffff","","",""],"a":{"Mode":1}}'><figcaption>Rows are tracks 1–4, columns are patterns 1–8. The white row switches all tracks together.</figcaption></figure>
+<ol>
+<li>To copy, press <kbd>Vel</kbd> (now Copy), the source pattern, then the destination.</li>
+<li>Press a pattern to cue it. It starts when the track loops. Double press to switch at once.</li>
+<li>Press <kbd>Mode</kbd> to leave.</li>
+</ol>
+
+<h3>Automatic pattern change</h3>
+<p>A track can move through a range of its patterns on its own, turning loops into a song structure. In pattern view:</p>
+<ol>
+<li>Press <kbd>Lp1</kbd> on Pad B (Lp2–Lp4 for the other tracks).</li>
+<li>Press the first pattern of the loop in that track’s row.</li>
+<li>Press the last pattern.</li>
+<li>Press <kbd>Auto</kbd> (the Prob button) to switch automatic change on. It is off at first.</li>
+</ol>
+<p>The three rows below the all-tracks row set how many times each pattern of the selected track plays. The rows are worth <b>1</b>, <b>2</b> and <b>4</b>; lit pads in a column add up, to at most 7. With none lit, the pattern is skipped.</p>
+<figure data-pads='{"lane":0,"rows":["abbb....","x.......","y.......","z.......","f.......",".aa.aaaa","a.a.....","........"],"n":{"0,0":2,"0,3":3},"a":{"Auto":4},"side":[["T1","T2","T3","T4","Auto","P1","Copy","Mode"],["Lp1","Lp2","Lp3","Lp4","All","","",""]]}'><figcaption>Track 1 plays pattern 1 twice, pattern 2 once and pattern 3 three times (1 + 2), skips pattern 4, then starts again.</figcaption></figure>
+<ul>
+<li>A track without a loop stays on its pattern.</li>
+<li>A loop set with <kbd>All</kbd> overrides the track loops, and the repeat rows then count for all tracks.</li>
+<li>A pattern you cue by hand takes priority. Cue mode does not delay automatic changes.</li>
+<li>To remove a loop, press its Lp or All button twice without choosing a pattern.</li>
+</ul>
+<h3>Mutation</h3>
+<p>Mutation changes a pattern while it plays. One mutation picks two random steps and swaps them: notes, held lengths, sharps and flats, octaves, velocity, gate, probability and mutes. The notes stay in their lanes, so only their order changes. Empty steps can be picked too.</p>
+<p>In pattern view, the top four rows of Pad B are one slider per track:</p>
+<table>
+<tr><th>Setting</th><th>Pads 1 to 8</th></tr>
+<tr><td><b>P1</b>, blue: how often</td><td>Every run to every 8th run. When only the first pad is lit, press it again to switch off (the default).</td></tr>
+<tr><td><b>P2</b>, yellow: how much</td><td>1 to 8 swaps each time.</td></tr>
+</table>
+<p>The <kbd>Gate</kbd> button, labelled P1 or P2, changes between them. A <i>run</i> is one pass through the track’s length.</p>
+<figure data-pads='{"only":1,"c":"#3c78ff","rows":["ddda....","da......","........","a.......","","","",""],"side":[[],["Lp1","Lp2","Lp3","Lp4","All","","",""]]}'><figcaption>P1 view: track 1 mutates every 4th run, track 2 every 2nd, track 3 never and track 4 every run.</figcaption></figure>
+<p><b>Start gently:</b> try every 4th run with 1 swap on the drums. Changes are permanent and each pattern has its own setting, so first copy your pattern to a spare slot.</p>
+<p><b>Using both together:</b> the mutation count restarts at every pattern switch. For a switching pattern to mutate, give it more repeats than the P1 value, for example 4 repeats with mutation every 2nd run.</p>
+
+<h2 id="l8">8. Playing live</h2>
+<table>
+<tr><th>To</th><th>Do this</th></tr>
+<tr><td>Mute</td><td><kbd>Mute</kbd>, then a track, a lane, a bottom-row step or All. Press Mute to leave.</td></tr>
+<tr><td>Change on the loop</td><td><kbd>Play</kbd> while running turns on Cue. The next change waits for the loop of the track that was selected when you turned Cue on.</td></tr>
+<tr><td>Play by hand</td><td><kbd>Mode</kbd>, <kbd>Vel</kbd>: keyboard. Press Vel again for drum pads, and again for the sequencer. Pad A holds, Pad B latches or repeats.</td></tr>
+<tr><td>Shuffle</td><td><kbd>Mode</kbd>, <kbd>Oct+</kbd>, then a step, lane, track or All. Oct+ leaves.</td></tr>
+<tr><td>Clear notes</td><td><kbd>Mode</kbd>, <kbd>Oct−</kbd>, then one step, lane, track or All.</td></tr>
+</table>
+<p>There is no undo for shuffle or clear, so copy a pattern you like first.</p>
+
+<h2 id="l9" style="--c:#c63fa6">9. Going further</h2>
+<ul>
+<li><b>Polyrhythm:</b> <kbd>Div−</kbd>/<kbd>Div+</kbd>, then a track, sets how long its steps are.</li>
+<li><b>Track length:</b> <kbd>Mode</kbd>, <kbd>Len−</kbd>/<kbd>Len+</kbd>, then a track.</li>
+<li><b>MIDI channels, route switches and LED brightness:</b> see the options view in chapter 10.</li>
+</ul>
+
+<h2 id="l10" style="--c:#ffb020">10. Options view</h2>
+<p>Press <kbd>Mode</kbd>, then <kbd>BPM−</kbd> or <kbd>BPM+</kbd> (both show <b>Opt</b> while Mode is on). The pads now hold settings instead of notes. The sequencer keeps playing. Press <kbd>Mode</kbd> again to leave.</p>
+<figure data-pads='{"routes":2,"rows":["a.......","qx......","rry.....","ssssssss","","","","gggggf.."],"rowsB":["","","","sz......","","","",""],"a":{"Mode":1,"BPM−":2}}'><figcaption>From the top: MIDI channels of tracks 1–4 across both pads, then on Pad A the route switches (third row from the bottom) and LED brightness (bottom row). Here the channels are 1, 2, 3 and 10, routes 1 and 2 are on, and brightness is 6 of 8.</figcaption></figure>
+<h3>MIDI channels</h3>
+<p>Each of the top four rows is a slider for one track, T1 at the top. Pad A covers channels 1–8 and Pad B channels 9–16. Press a pad to choose that channel. The chosen pad is bright, the pads before it are dim.</p>
+<ul>
+<li>Set each track to the channel your instrument listens on. Track 4 starts on channel 10, the usual drum channel.</li>
+<li>Changing a channel first silences the notes on the old one.</li>
+<li>The <b>Channel</b> box in the settings row does the same for the selected track. A custom drum map can give single drum lanes their own channel.</li>
+</ul>
+<h3>MIDI router switches</h3>
+<p>The eight pads match the router’s rows: route 1 on the left, route 8 on the right. Press one to switch its route on (bright) or off (dim). The colours match the route numbers in the MIDI router, and the pads stay in step with its On/Off buttons. Choose each route’s source and destination on screen first (chapter 11).</p>
+<p>When a route is switched off, it releases any notes it was still holding.</p>
+<h3>LED brightness</h3>
+<p>The bottom row of Pad A has eight levels: left is dimmest, right is full. Lower it on a dark stage or to draw less USB power. It dims the Launchpad LEDs, including the channel and route pads, but the slider itself stays at full strength. The screen does not change.</p>
+<p>All three settings are kept by autosave, <kbd>Save MIDI</kbd> and <kbd>Save All</kbd>. They do not change when you switch patterns.</p>
+
+<h2 id="l11" style="--c:#2bd">11. MIDI router</h2>
+<p>The router passes MIDI from one device to another, for example from a keyboard to a synth. Open <b>MIDI router</b> below the pads after connecting. You have eight routes, one per row.</p>
+<figure><div class="route"><span><b>1</b></span><span>Keyboard</span><span>All</span><span>NT</span><span>PB</span><span>AT</span><span>CC</span><span>CLK</span><span class="on">ALL</span><span>Synth</span><span>All</span><span class="on">On</span></div>
+<figcaption>Route number, source, input channel, message types, destination, output channel, on/off.</figcaption></figure>
+<h3>Your first route</h3>
+<ol>
+<li>Choose your keyboard as <b>Source</b> and your synth as <b>Destination</b>.</li>
+<li>Press <kbd>Off</kbd> so it shows <b>On</b>, then play.</li>
+</ol>
+<h3>Filter what passes</h3>
+<p><kbd>ALL</kbd> starts on and passes everything. Switch it off to pick types: <b>NT</b> notes, <b>PB</b> pitch bend, <b>AT</b> aftertouch, <b>CC</b> controllers, <b>CLK</b> clock and start/stop. The input channel lets only one channel in; the output channel moves messages to another.</p>
+<h3>Virtual track ports</h3>
+<table>
+<tr><th>Port</th><th>Use it to</th></tr>
+<tr><td><b>Track 1–4 out</b> (source)</td><td>Copy a track’s notes to a second synth, to layer two sounds.</td></tr>
+<tr><td><b>Transpose</b> (destination)</td><td>Transpose all tracks except drums from a keyboard.</td></tr>
+<tr><td><b>Track 1–4 transpose</b> (destination)</td><td>Transpose one track.</td></tr>
+</table>
+<p>Try it: route your keyboard to <b>Transpose</b> while a pattern plays. Middle C (note 60) is the original pitch, the D above it moves everything up two semitones. The shift stays until you press another key, so press middle C to go back.</p>
+<p>You can also switch routes on and off from the Launchpad, in the <a href="#l10">options view</a>.</p>
+<p>Never route a device’s output back to its own input, directly or through a second route: the messages would loop.</p>
+
+<h2 id="l12">12. Save your work</h2>
+<p>The browser saves all current settings automatically in it's internal cache. To export and save settings use <kbd>Save All</kbd> (everything), <kbd>Save MIDI</kbd> (MIDI devices and routing) or <kbd>Save Ptn</kbd> (sequencer patterns / music), and <kbd>Load</kbd> to load any of these file types. All settings files are in JSON format and should have the file name extension ".json". <b>RESET</b>, under Hardware controls, clears all settings from the browser cache without asking.</p>
+
+<h2 id="l13" style="--c:#c63fa6">13. Drum map files</h2>
+<p>A drum map says which MIDI note each of the eight drum lanes plays. Make one when your drum machine or sampler does not follow the General MIDI layout, or when you want other sounds on the lanes.</p>
+<h3>The built-in map</h3>
+<table>
+<tr><th>Lane</th><th>Label</th><th>Note</th><th>Sound</th></tr>
+<tr><td>8 (top)</td><td>CR</td><td>49</td><td>Crash cymbal</td></tr>
+<tr><td>7</td><td>MT</td><td>47</td><td>Low-mid tom</td></tr>
+<tr><td>6</td><td>LT</td><td>41</td><td>Low floor tom</td></tr>
+<tr><td>5</td><td>CP</td><td>39</td><td>Hand clap</td></tr>
+<tr><td>4</td><td>OH</td><td>46</td><td>Open hi-hat</td></tr>
+<tr><td>3</td><td>CH</td><td>42</td><td>Closed hi-hat</td></tr>
+<tr><td>2</td><td>SD</td><td>38</td><td>Snare</td></tr>
+<tr><td>1 (bottom)</td><td>BD</td><td>36</td><td>Bass drum</td></tr>
+</table>
+<h3>Write your own</h3>
+<p>Type this into a plain text editor and save it with a name ending in <b>.json</b>, for example <b>percussion.json</b>.</p>
+<pre>{
+  "name": "Percussion kit",
+  "lanes": [
+    { "lane": 1, "label": "BD", "note": 36 },
+    { "lane": 5, "label": "RS", "note": 37 },
+    { "lane": 8, "label": "CB", "note": 56, "channel": 11 }
+  ]
+}</pre>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><b>name</b></td><td>The kit name shown next to <b>Drum map</b>.</td></tr>
+<tr><td><b>lane</b></td><td>1 (bottom) to 8 (top).</td></tr>
+<tr><td><b>note</b></td><td>MIDI note 0–127. Needed for every lane you list.</td></tr>
+<tr><td><b>label</b></td><td>Up to two characters for the on-screen lane button. Optional.</td></tr>
+<tr><td><b>channel</b></td><td>1–16, to send this lane to another instrument. Leave it out to use the track’s channel.</td></tr>
+</table>
+<p>Lanes you leave out keep the built-in sound.</p>
+<h3>Load it</h3>
+<ol>
+<li>Open <b>MIDI devices</b> and press <kbd>Load</kbd> next to <b>Drum map</b>.</li>
+<li>Choose your file. The kit name appears, and the lane buttons show your labels when a drum track is selected.</li>
+<li>To go back, press <kbd>Default</kbd>.</li>
+</ol>
+<figure data-pads='{"only":1,"rows":["","","","","","","",""],"side":[[],["CB","MT","LT","RS","OH","CH","SD","BD"]]}'><figcaption>Pad B on screen with the example loaded. The Launchpad itself shows no text.</figcaption></figure>
+<ul>
+<li>One map applies to every track on the Drums scale, including the Key mode drum pads.</li>
+<li><kbd>Save All</kbd> and <kbd>Save MIDI</kbd> store the whole map, so you only need to load the map file once. <kbd>Save Ptn</kbd> does not.</li>
+<li>If a file is refused, the status line says why. Check for missing quotes or commas, or a comma after the last entry.</li>
+</ul>
+<p>The full manual covers every button in detail.</p>
+<p>Enjoy Twin Pad Sequencer!<br>© Mark Dammer, Scotland 2026</p>
+
+<script>
+const TOP=[['Play','Mute','Div−','Div+','BPM−','BPM+','Swap','Extend'],['Oct+','Oct−','Scale◀','Scale▶','Root−','Root+','Swap','Extend']];
+const SIDE=[['T1','T2','T3','T4','Prob','Gate','Vel','Mode'],['F','Eb','C','Bb','G','F','Eb','C']];
+document.querySelectorAll('[data-pads]').forEach(f=>{
+ const d=JSON.parse(f.dataset.pads),c=d.c||'#ff8c00',wrap=document.createElement('div');wrap.className='pads';
+ const col={a:c,d:'color-mix(in srgb,'+c+' 40%,#14161b)',b:'#2a6bff',n:'#14245c',f:'#ddd',x:'#00d2e6',y:'#ff2896',z:'#78e61e',p:'#7f4600',q:'#00696e',r:'#7f144b',s:'#3c730a',g:'#5a5a68'};
+ ['A','B'].forEach((name,p)=>{
+  if(d.only!==undefined&&p!==d.only)return;
+  if(d.one&&p)return;
+  const g=document.createElement('div');g.className='pad';g.setAttribute('role','img');g.setAttribute('aria-label','Pad '+name);
+  const cell=(text,bg,num)=>{const e=document.createElement('i');e.textContent=text;if(bg)e.style.background=bg;if(num){const b=document.createElement('b');b.textContent=num;e.append(b);e.style.outline='2px solid #fff';}g.append(e);};
+  const mark=t=>d.a&&d.a[t];
+  const first=t=>p===0||!TOP[0].includes(t)?mark(t):0;
+  TOP[p].forEach(t=>cell(t,'#343a46',first(t)));cell(name);
+  (p&&d.rowsB||d.rows).forEach((row,r)=>{
+   for(let k=0;k<8;k++){const ch=(d.lane!==undefined&&p)?'.':row[k]||'.',label=/\d/.test(ch)?ch:'';if(d.routes&&p===0&&r===5){const rc=['#f01414','#fe7800','#c8b400','#28fe28','#00c8a0','#2864fe','#b428fe','#fe2882'][k];cell(k+1,k<d.routes?rc:'color-mix(in srgb,'+rc+' 30%,#000)');continue;}cell(label,label?['#ff8c00','#00d2e6','#ff2896','#78e61e'][ch-1]:col[ch],p===0&&d.n&&d.n[r+','+k]);}
+   const t=(d.side||SIDE)[p][r];cell(t,p===0&&r<4?['#7f4600','#00696e','#7f144b','#3c730a'][r]:'#2a2f39',p===0?mark(t):d.lane===r?1:0);
+  });
+  wrap.append(g);
+ });
+ f.prepend(wrap);
+});
+// keep each heading, its explanation and its picture together on paper
+let sec=null,whole=false;
+[...document.body.children].forEach(e=>{
+ if(e.matches('nav,script,h1'))return;
+ const h2=e.matches('h2'),h3=e.matches('h3')&&!whole&&!(sec&&sec.children.length===1&&sec.firstChild.matches('h2'))&&!(sec&&sec.firstChild.matches('h2')&&sec.children.length===2&&sec.lastChild.matches('p'));
+ if(h2||h3){sec=document.createElement('section');e.before(sec);whole=e.id==='l10';if(whole)sec.className='fit';}
+ if(sec)sec.append(e);
+});
+</script>
+</body>
+</html>
