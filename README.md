@@ -73,6 +73,7 @@ On first connect the app tries to pick the ports for you: the first Launchpad fo
 
 The full manual covers getting started, every button and mode, and a reference section (defaults, hardware buttons, scales, drum map, LED colours, protocols and the session file format):
 
+- [Tutorial (HTML)](https://mark-orion.github.io/Twin-Pad-Sequencer/twin-pad-sequencer-tutorial-latest.html) The structured step by step tutorial. A good starting point for everyone.
 - [Manual (Markdown)](manual.md) Manual in markdown format.
 - [Online Manual (HTML)](https://mark-orion.github.io/Twin-Pad-Sequencer/index.html) The full manual in HTML format is included in the index.html file, together with the release notes.
 
